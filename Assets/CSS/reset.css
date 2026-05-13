@@ -11,7 +11,7 @@
 }
 
 body {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   line-height: 1.5;
   color: var(--neutralBl);
   background-color: var(--bg-color);
@@ -22,27 +22,13 @@ ol {
   list-style: none;
 }
 
-h1 {
-  font-size: 2.5rem;
-}
-h2 {
-  font-size: 2rem;
-}
-h3 {
-  font-size: 1.5rem;
-}
-h4 {
-  font-size: 1.25rem;
-}
-p {
-  font-size: 1rem;
-}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+p  { font-size: 1rem; }
 
-h1,
-h2,
-h3,
-h4,
-p {
+h1, h2, h3, h4, p {
   color: var(--neutralBl);
 }
 
@@ -58,7 +44,7 @@ img {
   max-width: 100%;
 }
 
-/* Lucide icon size */
+/* Lucide icon default size */
 .lucide {
   width: 1.3rem;
   height: 1.3rem;

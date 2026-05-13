@@ -1,0 +1,71 @@
+/* ============================================================
+   VARIABLES.CSS — Design Tokens (Single Source of Truth)
+   ============================================================ */
+
+:root {
+  /* ---- Warna Utama ---- */
+  --primary:        #059669;   /* Hijau utama */
+  --primary-hover:  #047857;   /* Hover hijau lebih gelap */
+  --primary-soft:   rgba(5, 150, 105, 0.1); /* Hijau transparan */
+
+  /* ---- Warna Netral ---- */
+  --neutralBl:      #043125;   /* Hitam/gelap utama */
+  --neutralBl-soft: rgba(4, 49, 37, 0.08); /* Netral transparan */
+  --neutralLight:   #6b7280;   /* Abu-abu teks sekunder */
+
+  /* ---- Warna Background ---- */
+  --bg-color:       #f0fdf4;   /* Latar halaman (hijau sangat terang) */
+  --white:          #ffffff;   /* Putih murni */
+  --card-bg:        #ffffff;   /* Background kartu */
+
+  /* ---- Warna Border ---- */
+  --border-color:   #d1fae5;   /* Border hijau lembut */
+  --border-gray:    #d1d5db;   /* Border abu-abu untuk input */
+
+  /* ---- Warna Status ---- */
+  --error-bg:       #fef2f2;
+  --error-border:   #fca5a5;
+  --error-text:     #dc2626;
+
+  --success-bg:     #f0fdf4;
+  --success-border: #86efac;
+  --success-text:   #15803d;
+
+  /* ---- Warna Divider & Placeholder ---- */
+  --divider-color:  #e5e7eb;
+  --placeholder:    #9ca3af;
+  --muted:          #d1d5db;
+
+  /* ---- Warna Badge ---- */
+  --badge-peserta-bg:   #d1fae5;
+  --badge-vendor-bg:    #fef3c7;
+  --badge-vendor-text:  #92400e;
+
+  /* ---- Shadows ---- */
+  --shadow-header:  0 2px 12px rgba(4, 49, 37, 0.09);
+  --shadow-card:    0 4px 18px rgba(4, 49, 37, 0.11);
+  --shadow-card-lg: 0 6px 24px rgba(4, 49, 37, 0.15);
+  --shadow-auth:    0 4px 32px rgba(4, 49, 37, 0.12);
+  --shadow-team:    0 3px 14px rgba(4, 49, 37, 0.10);
+
+  /* ---- Border Radius ---- */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-xl:  10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---- Typography ---- */
+  --font-base: "Plus Jakarta Sans", sans-serif;
+
+  /* ---- Transitions ---- */
+  --transition-fast:  0.15s ease;
+  --transition-base:  0.2s ease;
+  --transition-slow:  0.35s ease;
+
+  /* ---- Spacing ---- */
+  --page-padding-x: 5%;
+  --page-max-width: 880px;
+}

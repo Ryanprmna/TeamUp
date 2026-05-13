@@ -1,6 +1,9 @@
-/* auth.css — Halaman Login & Register */
+/* ============================================================
+   AUTH.CSS — Halaman Login & Register
+   Styling saja, tanpa transition (ada di animations.css)
+   ============================================================ */
 
-/* ============ AUTH PAGE LAYOUT ============ */
+/* ============ LAYOUT ============ */
 .auth-page {
   min-height: 100vh;
   background-color: var(--bg-color);
@@ -10,12 +13,12 @@
   padding: 2rem 1rem;
 }
 
-/* ============ AUTH CARD ============ */
+/* ============ CARD ============ */
 .auth-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 32px rgba(4, 49, 37, 0.12);
-  padding: 3rem 2.5rem 2.5rem 2.5rem;
+  background-color: var(--white);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-auth);
+  padding: 3rem 2.5rem 2.5rem;
   width: 100%;
   max-width: 420px;
 }
@@ -27,6 +30,27 @@
   text-align: center;
   margin-bottom: 2rem;
   line-height: 1.3;
+}
+
+/* ============ LOGO ============ */
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+.auth-logo img {
+  width: 9rem;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ============ SUBTITLE ============ */
+.auth-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--neutralLight);
+  margin-top: -1.4rem;
+  margin-bottom: 1rem;
 }
 
 /* ============ FORM ============ */
@@ -50,32 +74,30 @@
 
 .form-group input {
   padding: 0.65rem 1rem;
-  border: 1.5px solid #d1d5db;
-  border-radius: 8px;
+  border: 1.5px solid var(--border-gray);
+  border-radius: var(--radius-lg);
   font-size: 0.95rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   color: var(--neutralBl);
-  background-color: #fff;
+  background-color: var(--white);
   outline: none;
-  transition: border-color 0.2s;
 }
 
 .form-group input::placeholder {
-  color: #9ca3af;
+  color: var(--placeholder);
 }
 
 .form-group input:focus {
   border-color: var(--primary);
 }
 
-/* ============ LINK HELPER ============ */
+/* ============ LINK ============ */
 .auth-link {
   font-size: 0.85rem;
   color: var(--primary);
   text-decoration: none;
   margin-top: -0.4rem;
   align-self: flex-start;
-  transition: opacity 0.2s;
 }
 
 .auth-link:hover {
@@ -83,21 +105,18 @@
   text-decoration: underline;
 }
 
-/* ============ BUTTONS ============ */
+/* ============ TOMBOL ============ */
 .btn-primary-full {
   width: 100%;
   padding: 0.75rem;
   background-color: var(--primary);
-  color: var(--bg-color);
+  color: var(--white);
   border: 1.5px solid var(--primary);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-size: 1rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
   margin-top: 0.4rem;
 }
 
@@ -112,64 +131,16 @@
   background-color: transparent;
   color: var(--neutralBl);
   border: 1.5px solid var(--neutralBl);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-size: 1rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
 }
 
 .btn-outline-full:hover {
   background-color: var(--neutralBl);
-  color: #ffffff;
-}
-
-/* ============ ERROR MESSAGE ============ */
-.auth-error {
-  background-color: #fef2f2;
-  border: 1.5px solid #fca5a5;
-  color: #dc2626;
-  border-radius: 8px;
-  padding: 0.65rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  margin-bottom: -0.4rem;
-}
-
-/* ============ SUCCESS MESSAGE ============ */
-.auth-success {
-  background-color: #f0fdf4;
-  border: 1.5px solid #86efac;
-  color: #15803d;
-  border-radius: 8px;
-  padding: 0.65rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: -0.4rem;
-}
-
-/* ============ LOGO DI AUTH PAGE ============ */
-.auth-logo {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.2rem;
-}
-.auth-logo img {
-  width: 9rem;
-  height: auto;
-  object-fit: contain;
-}
-
-/* ============ SUBTITLE ============ */
-.auth-subtitle {
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--neutralLight);
-  margin-top: -1.4rem;
-  margin-bottom: 1rem;
+  color: var(--white);
 }
 
 /* ============ DIVIDER ============ */
@@ -177,7 +148,6 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #d1d5db;
   font-size: 0.8rem;
 }
 .auth-divider::before,
@@ -185,20 +155,43 @@
   content: '';
   flex: 1;
   height: 1px;
-  background-color: #e5e7eb;
+  background-color: var(--divider-color);
 }
 .auth-divider span {
-  color: #9ca3af;
+  color: var(--placeholder);
   white-space: nowrap;
 }
 
-/* ============ ROLE NOTE ============ */
+/* ============ PESAN STATUS ============ */
+.auth-error {
+  background-color: var(--error-bg);
+  border: 1.5px solid var(--error-border);
+  color: var(--error-text);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: -0.4rem;
+}
+
+.auth-success {
+  background-color: var(--success-bg);
+  border: 1.5px solid var(--success-border);
+  color: var(--success-text);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: -0.4rem;
+}
+
+/* ============ INFO ROLE ============ */
 .auth-role-note {
   margin-top: 1.4rem;
   padding: 0.9rem 1.1rem;
-  background-color: #f8fffe;
+  background-color: var(--bg-color);
   border: 1.5px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-size: 0.82rem;
   color: var(--neutralLight);
   line-height: 1.8;

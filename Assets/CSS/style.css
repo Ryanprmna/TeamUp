@@ -1,18 +1,11 @@
-:root {
-  --bg-color: #f0fdf4;
-  --primary: #059669;
-  --secondary: #10b981;
-  --neutralBl: #043125;
-  --neutralLight: #6b7280;
-  --card-bg: #ffffff;
-  --border-color: #d1fae5;
-}
+/* style.css — Halaman Utama (Home)
+   Variabel ada di variables.css, animasi di animations.css */
 
 /* ============ HEADER ============ */
 header {
   display: flex;
   justify-content: space-between;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   align-items: center;
   padding: 1rem 7%;
   background-color: var(--bg-color);
@@ -26,7 +19,7 @@ header {
 header button,
 header a.login,
 header a.register {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-base);
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;

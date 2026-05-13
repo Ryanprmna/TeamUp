@@ -1,0 +1,143 @@
+/* ============================================================
+   ANIMATIONS.CSS — Semua Transisi & Animasi
+   Pisahkan dari styling agar mudah dikelola
+   ============================================================ */
+
+/* ============ TRANSITIONS ============ */
+
+/* Navigasi & link */
+.dash-nav-link,
+.auth-link,
+.footer-links a,
+.dash-footer .footer-links a {
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+/* Tombol utama */
+.btn-primary-full,
+.btn-buat-kompetisi,
+.btn-lihat-lainnya,
+.btn-lihat-detail,
+.btn-join-team,
+.btn-buat-team,
+.btn-search,
+.btn-nav-active,
+.view-all,
+.btn-detail {
+  transition: background-color var(--transition-base);
+}
+
+/* Tombol outline */
+.btn-outline-full,
+.btn-upload,
+.btn-reset-search {
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* Filter chip */
+.chip {
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* Icon button */
+.icon-btn {
+  transition: background-color var(--transition-base);
+}
+
+/* User avatar */
+.user-avatar {
+  transition: opacity var(--transition-base);
+}
+
+/* Input fields */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.auth-card input {
+  transition: border-color var(--transition-base);
+}
+
+/* Header login/register buttons */
+header a.login,
+header a.register,
+header button {
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* ============ HOVER TRANSFORMS ============ */
+
+/* Kartu kompetisi: naik sedikit */
+.comp-card,
+.card {
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.comp-card:hover,
+.card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* Kartu tim */
+.team-card {
+  transition: box-shadow var(--transition-base);
+}
+
+.team-card:hover {
+  box-shadow: var(--shadow-team);
+}
+
+/* ============ ANIMASI FADE-IN HALAMAN ============ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card {
+  animation: fadeIn 0.3s var(--transition-base) both;
+}
+
+.vendor-hero,
+.comp-card,
+.team-card,
+.card {
+  animation: fadeIn 0.25s var(--transition-base) both;
+}
+
+/* ============ ANIMASI SUKSES REGISTER ============ */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-success,
+.auth-error {
+  animation: slideDown 0.2s var(--transition-base) both;
+}
