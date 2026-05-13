@@ -1,0 +1,447 @@
+:root {
+  --bg-color: #f0fdf4;
+  --primary: #059669;
+  --secondary: #10b981;
+  --neutralBl: #043125;
+  --neutralLight: #6b7280;
+  --card-bg: #ffffff;
+  --border-color: #d1fae5;
+}
+
+/* ============ HEADER ============ */
+header {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  align-items: center;
+  padding: 1rem 7%;
+  background-color: var(--bg-color);
+  box-shadow: 0 2px 16px 0 rgba(4, 49, 37, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Base style untuk semua tombol/link di header */
+header button,
+header a.login,
+header a.register {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.8rem;
+  line-height: 1.5;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+header .container-login {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Tombol Login — hijau solid */
+header .container-login .login {
+  background-color: var(--primary);
+  border: 1.5px solid var(--primary);
+  color: #ffffff;
+}
+
+header .container-login .login:hover {
+  background-color: var(--neutralBl);
+  border-color: var(--neutralBl);
+  color: #ffffff;
+}
+
+/* Tombol Register — outline */
+header .container-login .register {
+  background-color: transparent;
+  border: 1.5px solid var(--neutralBl);
+  color: var(--neutralBl);
+}
+
+header .container-login .register:hover {
+  background-color: var(--neutralBl);
+  border-color: var(--neutralBl);
+  color: #ffffff;
+}
+
+header .logo img {
+  width: 13rem;
+  height: 2.8rem;
+  object-fit: contain;
+}
+
+/* ============ MAIN ============ */
+main {
+  padding: 0 5%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ============ HERO ============ */
+.hero {
+  text-align: left;
+  padding: 4rem 0 3rem 0;
+  max-width: 560px;
+}
+
+.hero h1 {
+  margin-bottom: 1.2rem;
+  line-height: 1.25;
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: var(--neutralBl);
+}
+
+.hero p {
+  color: var(--neutralLight);
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.CTA-Button {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.CTA-Button button {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.6rem 1.8rem;
+  transition: all 0.2s;
+}
+
+.CTA-Button .participant {
+  background-color: var(--primary);
+  border: 1.5px solid var(--primary);
+  color: #fff;
+}
+
+.CTA-Button .participant:hover {
+  background-color: var(--neutralBl);
+  border-color: var(--neutralBl);
+}
+
+.CTA-Button .vendor {
+  border: 1.5px solid var(--neutralBl);
+  background-color: transparent;
+  color: var(--neutralBl);
+}
+
+.CTA-Button .vendor:hover {
+  background-color: var(--neutralBl);
+  color: #fff;
+}
+
+/* ============ SEARCH BAR ============ */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0 1.5rem 0;
+  gap: 0;
+}
+
+.search-bar .search-left {
+  flex: 1;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px 0 0 6px;
+  border: 1.5px solid var(--neutralBl);
+  border-right: none;
+  background-color: #fff;
+  color: var(--neutralBl);
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  outline: none;
+  background-color: transparent;
+  border: none;
+  margin-left: 0.5rem;
+  font-size: 0.95rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  width: 100%;
+  color: var(--neutralBl);
+}
+
+.search-bar input::placeholder {
+  color: var(--neutralLight);
+}
+
+.search-bar > button {
+  padding: 0.68rem 1.8rem;
+  background-color: var(--primary);
+  color: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.search-bar > button:hover {
+  background-color: var(--neutralBl);
+  border-color: var(--neutralBl);
+}
+
+/* ============ RECOMMENDATIONS SECTION ============ */
+.recommendations {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--neutralBl);
+  margin-bottom: 1.2rem;
+}
+
+/* ============ COMPETITION LIST (horizontal cards) ============ */
+.competition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4rem;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(4, 49, 37, 0.12);
+  transform: translateY(-2px);
+}
+
+.card-image {
+  width: 150px;
+  min-width: 150px;
+  height: 120px;
+  background-color: var(--neutralBl);
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--neutralBl);
+  margin-bottom: 0.5rem;
+}
+
+.card-body p {
+  color: var(--neutralLight);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+
+.meta-item {
+  font-weight: 600;
+  color: var(--neutralBl);
+  font-size: 0.88rem;
+}
+
+.meta-item span {
+  font-weight: 400;
+  color: var(--neutralLight);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin-top: 0.6rem;
+}
+
+.btn-detail {
+  display: inline-block;
+  padding: 0.45rem 1.4rem;
+  background-color: var(--primary);
+  color: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+  cursor: pointer;
+}
+
+.btn-detail:hover {
+  background-color: var(--neutralBl);
+  border-color: var(--neutralBl);
+}
+
+/* ============ VIEW ALL BUTTON ============ */
+.view-all-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0 3rem 0;
+}
+
+.view-all {
+  display: inline-block;
+  padding: 0.65rem 2.5rem;
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.view-all:hover {
+  background-color: var(--neutralBl);
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background-color: var(--bg-color);
+  border-top: 1.5px solid var(--border-color);
+  padding: 1.8rem 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .footer-logo img {
+  width: 10rem;
+  height: 2.2rem;
+  object-fit: contain;
+}
+
+footer .footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+footer .footer-links a {
+  font-size: 0.9rem;
+  color: var(--neutralBl);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+footer .footer-links a:hover {
+  color: var(--primary);
+}
+
+/* ============ SEARCH: HIGHLIGHT & STATES ============ */
+
+/* Teks hasil pencarian yang cocok */
+mark {
+  background-color: #bbf7d0;
+  color: var(--neutralBl);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+/* Info jumlah hasil */
+.search-result-info {
+  font-size: 0.875rem;
+  color: var(--neutralLight);
+  margin: -0.5rem 0 1rem 0;
+  padding: 0 5%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Kosong / tidak ada hasil */
+.search-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--neutralLight);
+}
+
+.search-empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.search-empty p {
+  font-size: 0.95rem;
+  color: var(--neutralLight);
+  margin-bottom: 1.2rem;
+}
+
+.search-empty strong {
+  color: var(--neutralBl);
+}
+
+.btn-reset-search {
+  padding: 0.5rem 1.5rem;
+  background-color: transparent;
+  border: 1.5px solid var(--primary);
+  border-radius: 6px;
+  color: var(--primary);
+  font-family: var(--font-base);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-reset-search:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}

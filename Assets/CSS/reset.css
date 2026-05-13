@@ -1,0 +1,67 @@
+/* ============================================================
+   RESET.CSS — Base Reset & Global Defaults
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  line-height: 1.5;
+  color: var(--neutralBl);
+  background-color: var(--bg-color);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+h4 {
+  font-size: 1.25rem;
+}
+p {
+  font-size: 1rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  color: var(--neutralBl);
+}
+
+button {
+  font-family: var(--font-base);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Lucide icon size */
+.lucide {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--neutralBl);
+  flex-shrink: 0;
+}

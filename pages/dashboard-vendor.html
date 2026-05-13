@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Vendor - TeamUp</title>
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-vendor.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="dash-header">
+      <div class="dash-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+
+      <div class="dash-nav-center">
+        <button class="btn-nav-active">Buat Event Kompetisi</button>
+      </div>
+
+      <div class="dash-header-right">
+        <button class="icon-btn" aria-label="Cari">
+          <i data-lucide="search"></i>
+        </button>
+        <button class="icon-btn" aria-label="Notifikasi">
+          <i data-lucide="bell"></i>
+        </button>
+        <div class="user-avatar" id="user-avatar">?</div>
+      </div>
+    </header>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <div class="vendor-page">
+
+      <!-- Hero -->
+      <section class="vendor-hero">
+        <div class="vendor-hero-text">
+          <h1>Buat Event Kompetisi</h1>
+          <p>Buat tim terbaik dan temukan anggota untuk kompetisi tim</p>
+        </div>
+        <div class="vendor-hero-image">
+          <img src="../Assets/images/vendor-hero.png" alt="Vendor Hero" />
+        </div>
+      </section>
+
+      <!-- Kompetisi yang dibuat -->
+      <h2 class="section-heading">Kompetisi Yang Kamu Buat</h2>
+      <div class="comp-card-list" id="comp-card-list">
+        <!-- Dirender oleh dashboard-vendor.js -->
+      </div>
+      <div class="lihat-lainnya-wrap">
+        <button class="btn-lihat-lainnya">Lihat Lainnya</button>
+      </div>
+
+      <!-- Form Buat Kompetisi -->
+      <h2 class="section-heading">Buat Event Kompetisi</h2>
+      <div class="form-section">
+        <div class="form-grid">
+
+          <!-- Kiri -->
+          <div class="form-group">
+            <label for="comp-nama">Nama Event Kompetisi</label>
+            <input type="text" id="comp-nama" placeholder="Arballest Kompetisi" />
+          </div>
+
+          <!-- Kanan -->
+          <div class="form-group">
+            <label for="comp-deadline">Deadline Kompetisi</label>
+            <input type="text" id="comp-deadline" placeholder="Masukan Deadline Pendaftaran" />
+          </div>
+
+          <!-- Kiri -->
+          <div class="form-group">
+            <label for="comp-deskripsi">Deskripsi Kompetisi</label>
+            <textarea id="comp-deskripsi" placeholder="Deskripsi Kompetisi"></textarea>
+          </div>
+
+          <!-- Kanan: Lokasi + PrizePool + Upload + Submit -->
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div class="form-group">
+              <label for="comp-lokasi">Lokasi</label>
+              <input type="text" id="comp-lokasi" placeholder="Masukan Lokasi Kompetisi" />
+            </div>
+            <div class="form-group">
+              <label for="comp-prize">PrizePool</label>
+              <input type="text" id="comp-prize" placeholder="Masukan PrizePool" />
+            </div>
+            <div>
+              <button class="btn-upload" id="btn-upload-poster" type="button">
+                <i data-lucide="upload"></i> Upload Poster
+              </button>
+              <input type="file" id="poster-input" accept="image/*" style="display:none;" />
+            </div>
+            <button type="button" class="btn-buat-kompetisi" onclick="buatKompetisi()">
+              Buat Kompetisi
+            </button>
+          </div>
+
+          <!-- Kategori: full width -->
+          <div class="form-group col-span-2">
+            <label>Kategori Kompetisi</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="UIUX Designer" /> UIUX Designer
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="Web Developer" /> Web Developer
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="Mobile Developer" /> Mobile Developer
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="Data Science" /> Data Science
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="Cybersecurity" /> Cybersecurity
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="kategori" value="Game Developer" /> Game Developer
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /vendor-page -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="dash-footer">
+      <div class="footer-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="../index.html">Join kompetisi</a>
+        <a href="dashboard-peserta.html">Join Team</a>
+        <a href="dashboard-peserta.html">Buat Team</a>
+        <a href="#">Buat Event Kompetisi</a>
+      </nav>
+    </footer>
+
+    <script src="../Assets/JS/auth.js"></script>
+    <script src="../Assets/JS/dashboard-vendor.js"></script>
+  </body>
+</html>

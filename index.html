@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeamUp - Cari Kompetisi &amp; Tim</title>
+    <meta
+      name="description"
+      content="TeamUp — platform terbaik untuk mencari kompetisi, menemukan tim, dan meraih kemenangan bersama."
+    />
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="Assets/CSS/style.css" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <div class="container-login">
+        <a href="pages/login.html" class="login">Login</a>
+        <a href="pages/register.html" class="register">Register</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1>Cari Kompetisi, Temukan Tim Dan Raih Kemenangan</h1>
+        <p>
+          Lorem ipsum senectus ac amet nulla senectus dictum tellus etiam massa
+          non viverra metus velit velit tortor integer consectetur felis sit
+          maecenas velit fames eget adipiscing augue risus purus purus sit
+          bibendum.
+        </p>
+        <div class="CTA-Button">
+          <a href="pages/login.html">
+            <button class="participant">Join Kompetisi</button>
+          </a>
+          <a href="pages/login.html">
+            <button class="vendor">Buat Event Kompetisi</button>
+          </a>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-bar">
+        <div class="search-left">
+          <i data-lucide="search"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari Kompetisi, Contoh : UIUX Design"
+          />
+        </div>
+        <button id="search-btn">Cari Kompetisi</button>
+      </section>
+
+      <!-- Keterangan hasil search -->
+      <p id="search-result-info" class="search-result-info" style="display:none;"></p>
+
+      <!-- Recommendations Section -->
+      <section class="recommendations">
+        <h2 class="section-title">Rekomendasi Kompetisi Untukmu</h2>
+
+        <!-- Kartu dirender oleh home.js -->
+        <div class="competition-list" id="competition-list"></div>
+
+        <!-- View All Button -->
+        <div class="view-all-wrapper">
+          <a href="pages/login.html" class="view-all">Lihat Semua Kompetisi</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-logo">
+        <img src="Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="pages/login.html">Join kompetisi</a>
+        <a href="pages/login.html">Join Team</a>
+        <a href="pages/login.html">Buat Team</a>
+        <a href="pages/register.html">Buat Event Kompetisi</a>
+      </nav>
+    </footer>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Home JS (external) -->
+    <script src="Assets/JS/home.js"></script>
+  </body>
+</html>

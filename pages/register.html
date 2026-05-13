@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - TeamUp</title>
+    <meta name="description" content="Daftar akun TeamUp untuk mulai bergabung kompetisi dan temukan tim terbaik." />
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/auth.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="auth-page">
+
+    <div class="auth-card">
+      <h1>Register Peserta</h1>
+
+      <!-- Pesan error -->
+      <div id="auth-error" class="auth-error" style="display:none;"></div>
+
+      <form class="auth-form" onsubmit="return false;">
+        <!-- Nama -->
+        <div class="form-group">
+          <label for="reg-nama">Nama</label>
+          <input type="text" id="reg-nama" placeholder="Ryan Permana" autocomplete="name" />
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="Masukan Username" autocomplete="username" />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Masukan Password" autocomplete="new-password" />
+        </div>
+
+        <!-- Link ke Login -->
+        <a href="login.html" class="auth-link">Punya Akun? Login</a>
+
+        <!-- Daftar sebagai Peserta -->
+        <button type="button" class="btn-primary-full" onclick="handleRegister('peserta')">
+          Daftar
+        </button>
+
+        <!-- Daftar sebagai Vendor -->
+        <button type="button" class="btn-outline-full" onclick="handleRegister('vendor')">
+          Daftar Sebagai Vendor
+        </button>
+      </form>
+    </div>
+
+    <script src="../Assets/JS/auth.js"></script>
+  </body>
+</html>

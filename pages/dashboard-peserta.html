@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - TeamUp</title>
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-peserta.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="dash-header">
+      <div class="dash-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+
+      <nav class="dash-nav">
+        <a href="#join-kompetisi" class="dash-nav-link active" id="nav-join-kompetisi">Join kompetisi</a>
+        <a href="#join-team" class="dash-nav-link" id="nav-join-team">Join Team</a>
+        <a href="#buat-team" class="dash-nav-link" id="nav-buat-team">Buat Team</a>
+      </nav>
+
+      <div class="dash-header-right">
+        <button class="icon-btn" aria-label="Cari">
+          <i data-lucide="search"></i>
+        </button>
+        <button class="icon-btn" aria-label="Notifikasi">
+          <i data-lucide="bell"></i>
+        </button>
+        <div class="user-avatar" id="user-avatar" title="Profil">?</div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="dash-main">
+
+      <!-- ===== SECTION: JOIN KOMPETISI ===== -->
+      <section id="join-kompetisi" class="dash-section">
+
+        <!-- Search Bar -->
+        <div class="dash-search-bar">
+          <div class="search-left">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Cari Kompetisi, Contoh : UIUX Design" oninput="filterKompetisi()" />
+          </div>
+          <button class="btn-search" onclick="filterKompetisi()">Cari Kompetisi</button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="filter-chips">
+          <button class="chip active" onclick="setFilter('semua', this)">Semua</button>
+          <button class="chip" onclick="setFilter('UIUX', this)">UIUX</button>
+          <button class="chip" onclick="setFilter('Web Dev', this)">Web Dev</button>
+          <button class="chip" onclick="setFilter('Find The Flag', this)">Find The Flag</button>
+        </div>
+
+        <!-- Kompetisi List -->
+        <div id="competition-sections"></div>
+
+      </section>
+
+      <!-- ===== SECTION: JOIN TEAM ===== -->
+      <section id="join-team" class="dash-section" style="display:none;">
+        <h2 class="category-title">Cari & Bergabung Tim</h2>
+
+        <div class="team-grid" id="team-list">
+          <div class="team-card">
+            <div class="team-avatar">🎨</div>
+            <div class="team-info">
+              <div class="team-name">Tim UIUX Kreatif</div>
+              <div class="team-meta">4/5 anggota &nbsp;·&nbsp; UIUX Design</div>
+            </div>
+            <button class="btn-join-team">Bergabung</button>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">💻</div>
+            <div class="team-info">
+              <div class="team-name">CodeForge Squad</div>
+              <div class="team-meta">3/5 anggota &nbsp;·&nbsp; Web Dev</div>
+            </div>
+            <button class="btn-join-team">Bergabung</button>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">🚩</div>
+            <div class="team-info">
+              <div class="team-name">FlagHunter ID</div>
+              <div class="team-meta">2/4 anggota &nbsp;·&nbsp; Find The Flag</div>
+            </div>
+            <button class="btn-join-team">Bergabung</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION: BUAT TEAM ===== -->
+      <section id="buat-team" class="dash-section" style="display:none;">
+        <h2 class="category-title">Buat Tim Baru</h2>
+
+        <div class="create-team-card">
+          <div class="form-group">
+            <label for="team-nama">Nama Tim</label>
+            <input type="text" id="team-nama" placeholder="Masukan nama tim..." />
+          </div>
+          <div class="form-group">
+            <label for="team-kategori">Kategori Kompetisi</label>
+            <select id="team-kategori">
+              <option value="">Pilih Kategori</option>
+              <option>UIUX Design</option>
+              <option>Web Developer</option>
+              <option>Find The Flag</option>
+              <option>Data Science</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="team-max">Maksimal Anggota</label>
+            <input type="number" id="team-max" min="2" max="10" placeholder="Contoh: 5" />
+          </div>
+          <div class="form-group">
+            <label for="team-deskripsi">Deskripsi Tim</label>
+            <textarea id="team-deskripsi" placeholder="Ceritakan tentang tim Anda..."></textarea>
+          </div>
+          <button class="btn-buat-team" onclick="buatTim()">Buat Tim</button>
+        </div>
+
+        <!-- Tim yang sudah dibuat -->
+        <div id="my-teams-section" style="margin-top: 2rem; display:none;">
+          <h3 class="category-title" style="font-size:1rem;">Tim Saya</h3>
+          <div id="my-teams-list"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="dash-footer">
+      <div class="footer-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="#join-kompetisi" onclick="showSection('join-kompetisi')">Join kompetisi</a>
+        <a href="#join-team" onclick="showSection('join-team')">Join Team</a>
+        <a href="#buat-team" onclick="showSection('buat-team')">Buat Team</a>
+        <a href="#" onclick="logout(); return false;">Keluar</a>
+      </nav>
+    </footer>
+
+    <script src="../Assets/JS/auth.js"></script>
+    <script src="../Assets/JS/dashboard-peserta.js"></script>
+  </body>
+</html>
