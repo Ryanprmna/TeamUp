@@ -10,9 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   currentUser = requireAuth('vendor');
   if (!currentUser) return;
 
-  // Tampilkan inisial user di avatar
-  document.getElementById('user-avatar').textContent =
-    (currentUser.nama || currentUser.username).charAt(0).toUpperCase();
+  // Tampilkan inisial user di avatar (sekarang menggunakan icon)
   document.getElementById('user-avatar').title =
     currentUser.nama || currentUser.username;
 
@@ -44,7 +42,7 @@ function loadKompetisi() {
   if (myComps.length === 0) {
     listEl.innerHTML = `
       <div class="empty-comp">
-        <span>🏆</span>
+        <span style="display:inline-block; margin-bottom:1rem; color:var(--primary);"><i data-lucide="trophy" style="width:48px;height:48px;"></i></span>
         <p>Belum ada kompetisi yang dibuat.<br>Gunakan form di bawah untuk membuat kompetisi pertama Anda!</p>
       </div>`;
     return;
@@ -66,6 +64,10 @@ function loadKompetisi() {
         </div>
       </div>
     </div>`).join('');
+    
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
 }
 
 // ===== BUAT KOMPETISI =====

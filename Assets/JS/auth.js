@@ -60,7 +60,7 @@ function redirectByRole(role) {
 
 /* ---------- Register ---------- */
 function handleRegister(role) {
-  const nama     = (document.getElementById('reg-nama')?.value || '').trim();
+  const nama = (document.getElementById('reg-nama')?.value || '').trim();
   const username = (document.getElementById('reg-username')?.value || '').trim();
   const password = (document.getElementById('reg-password')?.value || '').trim();
 
@@ -101,7 +101,7 @@ function handleLogin() {
   }
 
   const users = getUsers();
-  const user  = users.find(u => u.username === username && u.password === password);
+  const user = users.find(u => u.username === username && u.password === password);
 
   if (!user) {
     showError('auth-error', 'Username atau Password salah.');
