@@ -11,10 +11,12 @@
     <link rel="stylesheet" href="../Assets/CSS/auth.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="auth-page">
-
     <div class="auth-card">
       <!-- Logo -->
       <div class="auth-logo">
@@ -25,41 +27,57 @@
       <p class="auth-subtitle">Tersedia untuk Peserta maupun Vendor</p>
 
       <!-- Pesan sukses register -->
-      <div id="auth-success" class="auth-success" style="display:none;">
+      <div id="auth-success" class="auth-success" style="display: none">
         ✅ Akun berhasil dibuat! Silakan login.
       </div>
 
       <!-- Pesan error -->
-      <div id="auth-error" class="auth-error" style="display:none;"></div>
+      <div id="auth-error" class="auth-error" style="display: none"></div>
 
       <form class="auth-form" onsubmit="return false;">
         <div class="form-group">
           <label for="login-username">Username</label>
-          <input type="text" id="login-username" placeholder="Masukan Username" autocomplete="username" />
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Masukan Username"
+            autocomplete="username"
+          />
         </div>
 
         <div class="form-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" placeholder="Masukan Password" autocomplete="current-password" />
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Masukan Password"
+            autocomplete="current-password"
+          />
         </div>
 
         <a href="register.html" class="auth-link">Belum punya akun? Daftar</a>
 
         <!-- Tombol Login -->
-        <button type="button" class="btn-primary-full" onclick="handleLogin()">Login</button>
+        <button type="button" class="btn-primary-full" onclick="handleLogin()">
+          Login
+        </button>
 
         <!-- Divider -->
         <div class="auth-divider"><span>atau</span></div>
 
         <!-- Daftar Vendor -->
-        <button type="button" class="btn-outline-full" onclick="window.location.href='register.html'">
+        <button
+          type="button"
+          class="btn-outline-full"
+          onclick="window.location.href = 'register.html'"
+        >
           Daftar Sebagai Vendor
         </button>
       </form>
 
       <!-- Info role -->
       <p class="auth-role-note">
-        🎯 <strong>Peserta</strong> — ikut kompetisi & join tim<br>
+        🎯 <strong>Peserta</strong> — ikut kompetisi & join tim<br />
         🏆 <strong>Vendor</strong> — buat & kelola event kompetisi
       </p>
     </div>

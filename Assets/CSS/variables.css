@@ -22,6 +22,24 @@
   --border-color:   #d1fae5;   /* Border hijau lembut */
   --border-gray:    #d1d5db;   /* Border abu-abu untuk input */
 
+  /* ---- Warna UI State Tambahan ---- */
+  --red-500:        #e53e3e;   /* Merah untuk tombol keluar / error utama */
+  --red-600:        #c53030;   /* Merah gelap untuk hover */
+  --red-soft:       #fff5f5;   /* Merah sangat muda untuk background error */
+  --orange-500:     #dd6b20;   /* Oranye untuk peringatan / warning */
+  --orange-soft:    #fffaf0;   /* Oranye muda untuk background warning */
+
+  /* ---- Warna Transparan (Alpha) ---- */
+  --white-alpha-10: rgba(255, 255, 255, 0.1);
+  --white-alpha-12: rgba(255, 255, 255, 0.12);
+  --white-alpha-15: rgba(255, 255, 255, 0.15);
+  --white-alpha-65: rgba(255, 255, 255, 0.65);
+  --white-alpha-70: rgba(255, 255, 255, 0.7);
+  --white-alpha-85: rgba(255, 255, 255, 0.85);
+  
+  --black-alpha-12: rgba(0, 0, 0, 0.12);
+  --black-alpha-80: rgba(0, 0, 0, 0.8);
+
   /* ---- Warna Status ---- */
   --error-bg:       #fef2f2;
   --error-border:   #fca5a5;

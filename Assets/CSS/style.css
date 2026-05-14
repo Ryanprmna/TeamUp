@@ -8,8 +8,8 @@ header {
   font-family: var(--font-base);
   align-items: center;
   padding: 1rem 7%;
-  background-color: var(--bg-color);
-  box-shadow: 0 2px 16px 0 rgba(4, 49, 37, 0.1);
+  background-color: var(--white);
+  box-shadow: var(--shadow-header);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -45,13 +45,13 @@ header .container-login {
 header .container-login .login {
   background-color: var(--primary);
   border: 1.5px solid var(--primary);
-  color: #ffffff;
+  color: var(--white);
 }
 
 header .container-login .login:hover {
   background-color: var(--neutralBl);
   border-color: var(--neutralBl);
-  color: #ffffff;
+  color: var(--white);
 }
 
 /* Tombol Register — outline */
@@ -64,7 +64,7 @@ header .container-login .register {
 header .container-login .register:hover {
   background-color: var(--neutralBl);
   border-color: var(--neutralBl);
-  color: #ffffff;
+  color: var(--white);
 }
 
 header .logo img {
@@ -123,7 +123,7 @@ main {
 .CTA-Button .participant {
   background-color: var(--primary);
   border: 1.5px solid var(--primary);
-  color: #fff;
+  color: var(--white);
 }
 
 .CTA-Button .participant:hover {
@@ -139,7 +139,7 @@ main {
 
 .CTA-Button .vendor:hover {
   background-color: var(--neutralBl);
-  color: #fff;
+  color: var(--white);
 }
 
 /* ============ SEARCH BAR ============ */
@@ -156,7 +156,7 @@ main {
   border-radius: 6px 0 0 6px;
   border: 1.5px solid var(--neutralBl);
   border-right: none;
-  background-color: #fff;
+  background-color: var(--white);
   color: var(--neutralBl);
   display: flex;
   align-items: center;
@@ -180,7 +180,7 @@ main {
 .search-bar > button {
   padding: 0.68rem 1.8rem;
   background-color: var(--primary);
-  color: #fff;
+  color: var(--white);
   border: 1.5px solid var(--primary);
   border-radius: 0 6px 6px 0;
   cursor: pointer;
@@ -300,7 +300,7 @@ main {
   display: inline-block;
   padding: 0.45rem 1.4rem;
   background-color: var(--primary);
-  color: #fff;
+  color: var(--white);
   border: 1.5px solid var(--primary);
   border-radius: 6px;
   text-decoration: none;
@@ -328,7 +328,7 @@ main {
   display: inline-block;
   padding: 0.65rem 2.5rem;
   background-color: var(--primary);
-  color: #fff;
+  color: var(--white);
   border-radius: 6px;
   font-weight: 700;
   font-size: 0.95rem;
@@ -380,7 +380,7 @@ footer .footer-links a:hover {
 
 /* Teks hasil pencarian yang cocok */
 mark {
-  background-color: #bbf7d0;
+  background-color: var(--green-200);
   color: var(--neutralBl);
   border-radius: 3px;
   padding: 0 2px;
@@ -436,5 +436,5 @@ mark {
 
 .btn-reset-search:hover {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--white);
 }
