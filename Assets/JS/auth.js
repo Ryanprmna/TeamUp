@@ -80,14 +80,8 @@ function handleRegister(role) {
   users.push(newUser);
   saveUsers(users);
 
-  if (role === 'peserta') {
-    // Arahkan ke login, tampilkan banner sukses
-    window.location.href = 'login.html?registered=1';
-  } else {
-    // Vendor langsung masuk dashboard
-    setSession(newUser);
-    window.location.href = 'dashboard-vendor.html';
-  }
+  // Arahkan ke login, tampilkan banner sukses
+  window.location.href = 'login.html?registered=1';
 }
 
 /* ---------- Login ---------- */

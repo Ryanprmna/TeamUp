@@ -379,9 +379,16 @@ function renderKompetisi(list) {
       <div class="comp-list">
         ${items.map(c => {
           const kategoriStr = Array.isArray(c.kategori) ? c.kategori.join(', ') : (c.kategori || '-');
+          const posterHtml = c.posterBase64 
+            ? `<img src="${c.posterBase64}" alt="Poster" style="width:100%; height:100%; object-fit:cover;">`
+            : '';
+            
+          const allRegistrations = JSON.parse(localStorage.getItem('teamup_registrations') || '[]');
+          const registeredCount = allRegistrations.filter(r => r.compName === c.nama && r.compVendor === c.vendorUsername).length;
+
           return `
           <div class="comp-card">
-            <div class="comp-card-image"></div>
+            <div class="comp-card-image">${posterHtml}</div>
             <div class="comp-card-body">
               <h3>${c.nama}</h3>
               <p>${c.deskripsi || 'Belum ada deskripsi.'}</p>
@@ -390,6 +397,7 @@ function renderKompetisi(list) {
                 <div class="meta-row" style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> ${c.lokasi || 'Online'}</div>
                 <div class="meta-row" style="display:flex; align-items:center; gap:0.5rem;"><strong><i data-lucide="trophy" style="width:16px;height:16px;"></i> Prize Pools : ${c.prize || 'Rp. 1.xxx.xxx'}</strong></div>
                 <div class="meta-row" style="color: var(--primary); font-weight: 600; display:flex; align-items:center; gap:0.5rem;"><i data-lucide="tag" style="width:16px;height:16px;"></i> ${kategoriStr}</div>
+                <div class="meta-row" style="color: #059669; font-weight: 600; display:flex; align-items:center; gap:0.5rem;"><i data-lucide="users" style="width:16px;height:16px;"></i> Pendaftar: ${registeredCount} Tim</div>
               </div>
               <div class="comp-card-footer">
                 <a href="#" class="btn-lihat-detail" onclick="showDetail('${encodeURIComponent(JSON.stringify(c))}'); return false;">Lihat Detail</a>
@@ -420,6 +428,35 @@ function showDetail(encodedData) {
     
     const kategoriStr = Array.isArray(c.kategori) ? c.kategori.join(', ') : (c.kategori || '-');
     document.getElementById('detail-kategori').textContent = kategoriStr;
+
+    const allRegistrations = JSON.parse(localStorage.getItem('teamup_registrations') || '[]');
+    const registeredCount = allRegistrations.filter(r => r.compName === c.nama && r.compVendor === c.vendorUsername).length;
+    
+    // Pastikan ada elemen id="detail-pendaftar" di html
+    const detailPendaftarEl = document.getElementById('detail-pendaftar');
+    if (detailPendaftarEl) {
+      detailPendaftarEl.textContent = `${registeredCount} Tim`;
+    } else {
+      // Jika belum ada, kita sisipkan dinamis ke .detail-info-box
+      const infoBox = document.querySelector('.detail-info-box');
+      if (infoBox && !document.getElementById('detail-pendaftar-inserted')) {
+        infoBox.insertAdjacentHTML('beforeend', `
+          <div class="detail-info-item" id="detail-pendaftar-inserted">
+            <span class="info-label">Jumlah Pendaftar</span>
+            <strong class="info-value" style="color: #059669;" id="detail-pendaftar-value">${registeredCount} Tim</strong>
+          </div>
+        `);
+      } else if (document.getElementById('detail-pendaftar-value')) {
+        document.getElementById('detail-pendaftar-value').textContent = `${registeredCount} Tim`;
+      }
+    }
+
+    const bannerEl = document.getElementById('detail-banner');
+    if (c.posterBase64) {
+      bannerEl.innerHTML = `<img src="${c.posterBase64}" style="width:100%; height:100%; object-fit:cover; display:block;" alt="Poster" />`;
+    } else {
+      bannerEl.innerHTML = '';
+    }
 
     // Simpan data kompetisi yang sedang dilihat
     currentViewedComp = c;
@@ -484,11 +521,15 @@ function daftarKompetisi() {
     teamName: team.nama,
     compName: currentViewedComp.nama,
     compVendor: currentViewedComp.vendorUsername,
-    waktuDaftar: Date.now()
+    waktuDaftar: Date.now(),
+    notifVendorDibaca: false
   });
   
   localStorage.setItem(REGISTRATION_KEY, JSON.stringify(regs));
+  
   alert(`✅ Berhasil! Tim "${team.nama}" telah terdaftar pada kompetisi ${currentViewedComp.nama}.`);
+  // Update UI detail pendaftar
+  showDetail(encodeURIComponent(JSON.stringify(currentViewedComp)));
   
   // Kembali ke halaman sebelumnya
   showSection('join-kompetisi');

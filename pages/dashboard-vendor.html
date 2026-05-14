@@ -26,12 +26,90 @@
       </div>
 
       <div class="dash-header-right">
-        <button class="icon-btn" aria-label="Notifikasi">
-          <i data-lucide="bell"></i>
-        </button>
-        <div class="user-avatar" id="user-avatar">
-          <i data-lucide="user"></i>
+        <div class="notif-wrapper" style="position: relative;">
+          <button class="icon-btn" id="btn-notif" aria-label="Notifikasi" onclick="toggleNotifPanel()">
+            <i data-lucide="bell"></i>
+            <span class="notif-badge" id="notif-badge" style="display: none; position: absolute; top: 0px; right: 0px; background: #e53e3e; color: white; font-size: 0.65rem; font-weight: bold; width: 16px; height: 16px; border-radius: 50%; align-items: center; justify-content: center; border: 2px solid var(--white);"></span>
+          </button>
+          
+          <div class="notif-panel" id="notif-panel" style="display: none; position: absolute; top: calc(100% + 10px); right: -60px; width: 320px; background: var(--white); border: 1.5px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); z-index: 200; flex-direction: column; overflow: hidden;">
+            <div class="notif-header" style="padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border-color); background: #f8fafc; font-weight: 700; color: var(--neutralBl); font-size: 0.95rem;">
+              Pendaftaran Tim
+            </div>
+            <div class="notif-list" id="notif-list" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column;">
+              <!-- Isi notifikasi di-render via JS -->
+            </div>
+          </div>
         </div>
+        <div class="profile-wrapper" style="position: relative;">
+          <div class="user-avatar" id="user-avatar" title="Profil" onclick="toggleProfilePanel()" style="cursor: pointer; overflow: hidden;">
+            <i data-lucide="user" id="header-avatar-icon"></i>
+            <img id="header-avatar-img" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+          </div>
+          
+          <!-- Panel Dropdown Profil -->
+          <div class="profile-panel" id="profile-panel" style="display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 220px; background: var(--white); border: 1.5px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); z-index: 200; flex-direction: column; overflow: hidden;">
+            <div class="profile-header" style="padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border-color); background: #f8fafc;">
+              <span id="profile-dropdown-name" style="font-weight: 700; color: var(--neutralBl); font-size: 0.95rem;">Nama User</span><br>
+              <span id="profile-dropdown-username" style="font-size: 0.8rem; color: var(--neutralLight);">@username</span>
+            </div>
+            <div class="profile-content" style="display: flex; flex-direction: column; padding: 0.5rem 0;">
+              <button class="profile-menu-btn" onclick="openProfileModal()" style="display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.7rem 1.1rem; text-align: left; background: none; border: none; font-family: var(--font-base); font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); cursor: pointer;">
+                <i data-lucide="settings" style="width: 16px; height: 16px;"></i> Pengaturan Profil
+              </button>
+              <button class="profile-menu-btn" onclick="logout()" style="display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.7rem 1.1rem; text-align: left; background: none; border: none; font-family: var(--font-base); font-size: 0.85rem; font-weight: 600; color: #e53e3e; cursor: pointer;">
+                <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Modal Pengaturan Profil -->
+    <div id="modal-settings" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 999; align-items: center; justify-content: center;">
+      <div class="modal-content" style="background: var(--white); width: 90%; max-width: 450px; border-radius: var(--radius-2xl); box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden;">
+        <div class="modal-header" style="padding: 1.2rem 1.5rem; border-bottom: 1.5px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="font-size: 1.2rem; color: var(--neutralBl); margin: 0;">Pengaturan Profil Vendor</h2>
+          <button onclick="closeProfileModal()" style="background: none; border: none; cursor: pointer; color: var(--neutralLight);"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 1rem 1.5rem;">
+          <div class="profile-edit-avatar-wrapper" style="text-align: center; margin-bottom: 1rem;">
+            <div id="preview-avatar-container" style="width: 60px; height: 60px; border-radius: 50%; background: #e2e8f0; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--primary);">
+              <i data-lucide="user" id="preview-avatar-icon" style="width: 30px; height: 30px; color: #64748b;"></i>
+              <img id="preview-avatar-img" src="" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+            </div>
+            <button onclick="document.getElementById('input-avatar').click()" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; border-radius: var(--radius-md); background: white; border: 1.5px solid var(--primary); color: var(--primary); font-weight: 600; cursor: pointer;">Ganti Logo</button>
+            <input type="file" id="input-avatar" accept="image/*" style="display: none;" onchange="handleAvatarSelect(event)">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); display: block; margin-bottom: 0.25rem;">Username</label>
+            <input type="text" id="input-username" disabled style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-family: var(--font-base); font-size: 0.85rem; background-color: #f1f5f9; color: var(--neutralLight); cursor: not-allowed;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); display: block; margin-bottom: 0.25rem;">Nama Lengkap / Instansi</label>
+            <input type="text" id="input-nama" placeholder="Masukkan nama vendor" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-family: var(--font-base); font-size: 0.85rem; color: var(--neutralBl);">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); display: block; margin-bottom: 0.25rem;">Deskripsi Instansi</label>
+            <textarea id="input-deskripsi" placeholder="Ceritakan sedikit tentang vendor/instansi Anda..." style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-family: var(--font-base); font-size: 0.85rem; color: var(--neutralBl); min-height: 50px; resize: vertical;"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); display: block; margin-bottom: 0.25rem;">Link Instagram</label>
+            <input type="url" id="input-instagram" placeholder="https://instagram.com/username" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-family: var(--font-base); font-size: 0.85rem; color: var(--neutralBl);">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl); display: block; margin-bottom: 0.25rem;">Link TikTok</label>
+            <input type="url" id="input-tiktok" placeholder="https://tiktok.com/@username" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-family: var(--font-base); font-size: 0.85rem; color: var(--neutralBl);">
+          </div>
+        </div>
+        <div class="modal-footer" style="padding: 1rem 1.5rem; background: #f8fafc; border-top: 1.5px solid var(--border-color); display: flex; justify-content: flex-end; gap: 0.8rem;">
+          <button onclick="closeProfileModal()" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: white; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">Batal</button>
+          <button onclick="saveProfile()" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: var(--primary); color: white; border: none; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
       </div>
     </header>
 
@@ -81,31 +159,16 @@
             <textarea id="comp-deskripsi" placeholder="Deskripsi Kompetisi"></textarea>
           </div>
 
-          <!-- Kanan: Lokasi + PrizePool + Upload + Submit -->
-          <div style="display:flex; flex-direction:column; gap:0.9rem;">
-            <div class="form-group">
-              <label for="comp-lokasi">Lokasi</label>
-              <input type="text" id="comp-lokasi" placeholder="Masukan Lokasi Kompetisi" />
-            </div>
-            <div class="form-group">
-              <label for="comp-prize">PrizePool</label>
-              <input type="text" id="comp-prize" placeholder="Masukan PrizePool" />
-            </div>
-            <div>
-              <button class="btn-upload" id="btn-upload-poster" type="button">
-                <i data-lucide="upload"></i> Upload Poster
-              </button>
-              <input type="file" id="poster-input" accept="image/*" style="display:none;" />
-            </div>
-            <button type="button" class="btn-buat-kompetisi" onclick="buatKompetisi()">
-              Buat Kompetisi
-            </button>
+          <!-- Kanan: Lokasi -->
+          <div class="form-group">
+            <label for="comp-lokasi">Lokasi</label>
+            <input type="text" id="comp-lokasi" placeholder="Masukan Lokasi Kompetisi" />
           </div>
 
-          <!-- Kategori: full width -->
-          <div class="form-group col-span-2">
+          <!-- Kiri: Kategori -->
+          <div class="form-group">
             <label>Kategori Kompetisi</label>
-            <div class="checkbox-grid">
+            <div class="checkbox-grid" style="margin-top: 0.5rem;">
               <label class="checkbox-item">
                 <input type="checkbox" name="kategori" value="UIUX Designer" /> UIUX Designer
               </label>
@@ -127,10 +190,74 @@
             </div>
           </div>
 
+          <!-- Kanan: PrizePool + Upload + Submit -->
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="form-group">
+              <label for="comp-prize">PrizePool</label>
+              <input type="text" id="comp-prize" placeholder="Masukan PrizePool" />
+            </div>
+            <div>
+              <button class="btn-upload" id="btn-upload-poster" type="button" style="width: 100%; justify-content: center; margin-bottom: 0;">
+                <i data-lucide="upload"></i> Upload Poster
+              </button>
+              <input type="file" id="poster-input" accept="image/*" style="display:none;" />
+            </div>
+            <button type="button" class="btn-buat-kompetisi" onclick="buatKompetisi()" style="margin-top: 0;">
+              Buat Kompetisi
+            </button>
+          </div>
+
         </div>
       </div>
 
     </div><!-- /vendor-page -->
+
+    <!-- Modal Edit Kompetisi -->
+    <div id="modal-edit-kompetisi" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 999; align-items: center; justify-content: center;">
+      <div class="modal-content" style="background: var(--white); width: 90%; max-width: 600px; border-radius: var(--radius-2xl); box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header" style="padding: 1.2rem 1.5rem; border-bottom: 1.5px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+          <h2 style="font-size: 1.2rem; color: var(--neutralBl); margin: 0;">Detail & Edit Kompetisi</h2>
+          <button onclick="closeEditModal()" style="background: none; border: none; cursor: pointer; color: var(--neutralLight);"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
+          <input type="hidden" id="edit-comp-index" />
+          
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div id="edit-poster-container" style="width: 100%; height: 200px; background: #e2e8f0; border-radius: var(--radius-lg); margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px dashed var(--border-gray);">
+              <i data-lucide="image" id="edit-poster-icon" style="width: 40px; height: 40px; color: #64748b;"></i>
+              <img id="edit-poster-img" src="" alt="Poster" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+            </div>
+            <button onclick="document.getElementById('edit-poster-input').click()" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: var(--radius-md); background: white; border: 1.5px solid var(--primary); color: var(--primary); font-weight: 600; cursor: pointer;">Ganti Poster</button>
+            <input type="file" id="edit-poster-input" accept="image/*" style="display: none;" onchange="handleEditPosterSelect(event)">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl);">Nama Event Kompetisi</label>
+            <input type="text" id="edit-comp-nama" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-size: 0.85rem;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl);">Deadline Kompetisi</label>
+            <input type="text" id="edit-comp-deadline" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-size: 0.85rem;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl);">Deskripsi Kompetisi</label>
+            <textarea id="edit-comp-deskripsi" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-size: 0.85rem; min-height: 80px; resize: vertical;"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl);">Lokasi</label>
+            <input type="text" id="edit-comp-lokasi" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-size: 0.85rem;">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--neutralBl);">PrizePool</label>
+            <input type="text" id="edit-comp-prize" style="width: 100%; padding: 0.5rem 0.8rem; border: 1.5px solid var(--border-gray); border-radius: var(--radius-lg); font-size: 0.85rem;">
+          </div>
+        </div>
+        <div class="modal-footer" style="padding: 1rem 1.5rem; background: #f8fafc; border-top: 1.5px solid var(--border-color); display: flex; justify-content: flex-end; gap: 0.8rem; flex-shrink: 0;">
+          <button onclick="closeEditModal()" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: white; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">Batal</button>
+          <button onclick="saveEditKompetisi()" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: var(--primary); color: white; border: none; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ===== FOOTER ===== -->
     <footer class="dash-footer">
@@ -138,10 +265,8 @@
         <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
       </div>
       <nav class="footer-links">
-        <a href="../index.html">Join kompetisi</a>
-        <a href="dashboard-peserta.html">Join Team</a>
-        <a href="dashboard-peserta.html">Buat Team</a>
         <a href="#">Buat Event Kompetisi</a>
+        <a href="#" onclick="logout(); return false;" style="color: #e53e3e; font-weight: 700;">Keluar</a>
       </nav>
     </footer>
 
