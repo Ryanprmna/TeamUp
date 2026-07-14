@@ -1,89 +1,62 @@
-/* ============================================================
-   VARIABLES.CSS — Design Tokens (Single Source of Truth)
-   ============================================================ */
-
 :root {
-  /* ---- Warna Utama ---- */
-  --primary:        #059669;   /* Hijau utama */
-  --primary-hover:  #047857;   /* Hover hijau lebih gelap */
-  --primary-soft:   rgba(5, 150, 105, 0.1); /* Hijau transparan */
-
-  /* ---- Warna Netral ---- */
-  --neutralBl:      #043125;   /* Hitam/gelap utama */
-  --neutralBl-soft: rgba(4, 49, 37, 0.08); /* Netral transparan */
-  --neutralLight:   #6b7280;   /* Abu-abu teks sekunder */
-
-  /* ---- Warna Background ---- */
-  --bg-color:       #f0fdf4;   /* Latar halaman (hijau sangat terang) */
-  --white:          #ffffff;   /* Putih murni */
-  --card-bg:        #ffffff;   /* Background kartu */
-
-  /* ---- Warna Border ---- */
-  --border-color:   #d1fae5;   /* Border hijau lembut */
-  --border-gray:    #d1d5db;   /* Border abu-abu untuk input */
-
-  /* ---- Warna UI State Tambahan ---- */
-  --red-500:        #e53e3e;   /* Merah untuk tombol keluar / error utama */
-  --red-600:        #c53030;   /* Merah gelap untuk hover */
-  --red-soft:       #fff5f5;   /* Merah sangat muda untuk background error */
-  --orange-500:     #dd6b20;   /* Oranye untuk peringatan / warning */
-  --orange-soft:    #fffaf0;   /* Oranye muda untuk background warning */
-
-  /* ---- Warna Transparan (Alpha) ---- */
+  --primary:        #059669;   
+  --primary-hover:  #047857;   
+  --primary-soft:   rgba(5, 150, 105, 0.1); 
+  --neutralBl:      #043125;   
+  --neutralBl-soft: rgba(4, 49, 37, 0.08); 
+  --neutralLight:   #6b7280;   
+  --bg-color:       #f0fdf4;   
+  --white:          #ffffff;   
+  --card-bg:        #ffffff;   
+  --border-color:   #d1fae5;   
+  --border-gray:    #d1d5db;   
+  --red-500:        #e53e3e;   
+  --red-600:        #c53030;   
+  --red-soft:       #fff5f5;   
+  --orange-500:     #dd6b20;   
+  --orange-soft:    #fffaf0;   
   --white-alpha-10: rgba(255, 255, 255, 0.1);
   --white-alpha-12: rgba(255, 255, 255, 0.12);
   --white-alpha-15: rgba(255, 255, 255, 0.15);
   --white-alpha-65: rgba(255, 255, 255, 0.65);
   --white-alpha-70: rgba(255, 255, 255, 0.7);
   --white-alpha-85: rgba(255, 255, 255, 0.85);
-  
   --black-alpha-12: rgba(0, 0, 0, 0.12);
   --black-alpha-80: rgba(0, 0, 0, 0.8);
-
-  /* ---- Warna Status ---- */
   --error-bg:       #fef2f2;
   --error-border:   #fca5a5;
   --error-text:     #dc2626;
-
   --success-bg:     #f0fdf4;
   --success-border: #86efac;
   --success-text:   #15803d;
-
-  /* ---- Warna Divider & Placeholder ---- */
   --divider-color:  #e5e7eb;
   --placeholder:    #9ca3af;
   --muted:          #d1d5db;
-
-  /* ---- Warna Badge ---- */
   --badge-peserta-bg:   #d1fae5;
   --badge-vendor-bg:    #fef3c7;
   --badge-vendor-text:  #92400e;
-
-  /* ---- Shadows ---- */
-  --shadow-header:  0 2px 12px rgba(4, 49, 37, 0.09);
-  --shadow-card:    0 4px 18px rgba(4, 49, 37, 0.11);
-  --shadow-card-lg: 0 6px 24px rgba(4, 49, 37, 0.15);
-  --shadow-auth:    0 4px 32px rgba(4, 49, 37, 0.12);
-  --shadow-team:    0 3px 14px rgba(4, 49, 37, 0.10);
-
-  /* ---- Border Radius ---- */
-  --radius-sm:  4px;
-  --radius-md:  6px;
-  --radius-lg:  8px;
-  --radius-xl:  10px;
-  --radius-2xl: 12px;
-  --radius-3xl: 16px;
+  --badge-host-bg:      #e0e7ff;
+  --badge-host-text:    #3730a3;
+  --badge-admin-bg:     #fce7f3;
+  --badge-admin-text:   #9d174d;
+  --shadow-header:  0px 4px 0px var(--neutralBl);
+  --shadow-card:    6px 6px 0px var(--neutralBl);
+  --shadow-card-lg: 8px 8px 0px var(--neutralBl);
+  --shadow-auth:    8px 8px 0px var(--neutralBl);
+  --shadow-team:    4px 4px 0px var(--neutralBl);
+  --shadow-active:  2px 2px 0px var(--neutralBl);
+  --shadow-btn:     3px 3px 0px var(--neutralBl);
+  --radius-sm:  0px;
+  --radius-md:  4px;
+  --radius-lg:  4px;
+  --radius-xl:  6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
   --radius-full: 9999px;
-
-  /* ---- Typography ---- */
   --font-base: "Plus Jakarta Sans", sans-serif;
-
-  /* ---- Transitions ---- */
   --transition-fast:  0.15s ease;
   --transition-base:  0.2s ease;
   --transition-slow:  0.35s ease;
-
-  /* ---- Spacing ---- */
   --page-padding-x: 5%;
   --page-max-width: 880px;
 }

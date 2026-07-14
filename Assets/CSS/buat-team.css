@@ -1,0 +1,619 @@
+.buat-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  gap: 2rem;
+}
+
+.buat-hero-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.buat-hero-content h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--neutralBl);
+  margin-bottom: 0.8rem;
+}
+
+.buat-hero-content p {
+  font-size: 0.95rem;
+  color: var(--neutralLight);
+  line-height: 1.6;
+}
+
+.buat-hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.buat-hero-image img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: contain;
+}
+
+.create-team-card {
+  background-color: var(--white);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-md);
+  box-shadow: 10px 10px 0px var(--neutralBl);
+  padding: 1.8rem 2rem;
+  max-width: 100%;
+}
+
+.create-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.btn-tambah-skill {
+  padding: 0.6rem 1rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--neutralBl);
+  transition: all 0.1s;
+}
+
+.btn-tambah-skill:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--neutralBl);
+}
+
+.suggest-chip {
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.suggest-chip:hover {
+  color: var(--neutralBl);
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--bg-color);
+  border: 1.5px solid var(--neutralBl);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neutralBl);
+  box-shadow: 4px 4px 0px var(--neutralBl);
+}
+
+.skill-chip .remove-skill {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-500);
+}
+
+.skill-chip .remove-skill:hover {
+  color: var(--red-800);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--neutralBl);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--border-gray);
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+  font-family: var(--font-base);
+  color: var(--neutralBl);
+  background-color: var(--white);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.btn-buat-team {
+  width: 100%;
+  padding: 0.7rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-base);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-buat-team:hover {
+  background-color: var(--primary-hover);
+}
+
+.read-only-input {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-base);
+  font-size: 0.95rem;
+  color: var(--neutralBl);
+  outline: none;
+  cursor: not-allowed;
+}
+
+.read-only-input:focus {
+  border-color: var(--border-color);
+}
+
+.read-only-hint {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--neutralLight);
+}
+
+.team-card--large {
+  display: flex;
+  background-color: var(--card-bg);
+  padding: 1.5rem;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.team-avatar--large {
+  width: 140px;
+  min-width: 140px;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--white);
+  border-radius: var(--radius-md) !important;
+}
+
+.team-info--large {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-info--large .team-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--neutralBl);
+  margin-bottom: 0.6rem;
+}
+
+.team-info--large .team-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.team-info--large .team-desc {
+  font-size: 0.9rem;
+  color: var(--neutralLight);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.team-info--large .team-actions-main {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.tag-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.8rem;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+.team-desc {
+  font-size: 0.78rem;
+  color: var(--neutralLight);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.team-card--my {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.team-card--my .team-avatar {
+  margin-bottom: 0;
+}
+
+.team-card--my > .team-avatar {
+  display: none;
+}
+
+.team-actions-main {
+  margin-top: 1rem; display: flex; gap: 1rem; width: 100%; padding-bottom: 6px; padding-right: 6px;
+}
+
+.btn-action-full {
+  width: 100%; display:flex; align-items:center; justify-content:center; gap:0.5rem;
+}
+
+.btn-hapus-tim {
+  padding: 0.5rem 1.2rem;
+  background-color: var(--red-500);
+  color: var(--white);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0px var(--neutralBl);
+  transition: all 0.1s;
+}
+.btn-hapus-tim:hover {
+  background-color: var(--red-600);
+}
+
+.btn-hapus-tim:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--neutralBl);
+}
+
+.btn-keluar-tim {
+  padding: 0.5rem 1.2rem;
+  background-color: var(--white);
+  color: var(--orange-500);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0px var(--neutralBl);
+  transition: all 0.1s;
+}
+
+.btn-keluar-tim:hover {
+  background-color: var(--bg-color);
+}
+
+.btn-keluar-tim:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--neutralBl);
+}
+
+.badge-ketua {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background-color: var(--badge-peserta-bg);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.badge-demo {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background-color: #f0f0f0;
+  color: #888;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.badge-req {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--red-500);
+  color: var(--white);
+  margin-left: 0.5rem;
+}
+
+.req-list {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1.5px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.req-list-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--neutralBl);
+  margin-bottom: 0.25rem;
+}
+
+.req-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-color);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+}
+
+.req-username {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--neutralBl);
+}
+
+.req-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-detail-req {
+  padding: 0.28rem 0.85rem;
+  background-color: var(--white);
+  color: var(--neutralBl);
+  border: 1.5px solid var(--neutralBl);
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-detail-req:hover {
+  background-color: var(--bg-color);
+}
+
+.btn-batal-req {
+  padding: 0.28rem 0.85rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-batal-req:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-terima {
+  padding: 0.28rem 0.85rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-terima:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-tolak {
+  padding: 0.28rem 0.85rem;
+  background-color: var(--white);
+  color: var(--red-500);
+  border: 1.5px solid var(--red-500);
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-tolak:hover {
+  background-color: var(--red-soft);
+}
+
+.dt-anggota-item {
+  padding: 0.6rem; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; font-weight: 600; color: var(--neutralBl); display:flex; align-items:center; gap:0.5rem;
+}
+
+.dt-comp-card {
+  padding: 0.8rem; border: 1.5px solid var(--primary); border-radius: var(--radius-md); background: #f0fdf4;
+}
+
+.dt-comp-card-title {
+  display: flex; align-items:center; gap:0.5rem; font-size: 1.05rem; color: var(--primary); margin-bottom: 0.3rem;
+}
+
+.dt-wa-label {
+  font-size: 1.05rem; font-weight: 700; color: var(--primary); display: block; margin-bottom: 1.2rem;
+}
+
+.dt-wa-container {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+}
+
+.dt-wa-input {
+  flex: 1; padding: 0.6rem; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); font-family: var(--font-base);
+}
+
+.dt-wa-btn {
+  padding: 0.6rem 1.2rem; background: var(--primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; transition: 0.2s;
+}
+
+.dt-wa-join-btn {
+  display: flex; align-items:center; justify-content:center; gap:0.5rem; width: 100%; text-align: center; padding: 0.8rem; background: #25D366; color: white; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; box-shadow: 0 4px 6px rgba(37,211,102,0.3); transition: 0.2s;
+}
+
+.team-card--my .clickable-name {
+  color: var(--neutralBl);
+}
+
+.team-card--my .clickable-name:hover {
+  color: var(--neutralLight) !important;
+}
+
+.lucide-icon-sm { width: 16px; height: 16px; }
+
+.lucide-icon-md { width: 18px; height: 18px; }
+
+
+
+.btn-lihat-detail {
+  padding: 0.5rem 1.2rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0px var(--neutralBl);
+  transition: all 0.1s;
+}
+
+.btn-lihat-detail:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-lihat-detail:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--neutralBl);
+}
+
+.wa-hint {
+  font-size: 0.85rem;
+  color: var(--neutralLight);
+  margin-top: 0.6rem;
+}
+
+.link-wa-test {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT UNTUK DASHBOARD PESERTA 
+   ========================================================= */
+
+/* Smartphone & Layar Kecil */
+@media (max-width: 768px) {
+  /* Override Header khusus Peserta */
+  .dash-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .dash-logo {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .dash-logo img {
+    width: 8rem;
+  }
+
+  .hamburger-btn {
+    display: flex !important;
+  }
+
+  .dash-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    order: 3;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-color);
+  }
+
+  .dash-nav.show {
+    display: flex;
+  }
+
+  .dash-nav-link {
+    text-align: center;
+  }
+
+  .dash-header-right {
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+
+  /* Override Footer khusus Peserta */
+  .dash-footer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .dash-footer .footer-links {
+    justify-content: center;
+  }
+}
+
+/* Layar Ekstra Kecil */
+@media (max-width: 480px) {
+  .dash-nav-link {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+
+
+
+

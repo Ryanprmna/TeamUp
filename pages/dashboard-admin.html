@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - TeamUp</title>
+    <meta name="description" content="Panel admin untuk mengelola platform TeamUp." />
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/animations.css" />
+    <link rel="stylesheet" href="../Assets/CSS/components.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-layout.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-admin.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="admin-page">
+
+    <!-- ===== HEADER ===== -->
+    <header class="dash-header">
+      <div class="dash-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+
+      <div class="dash-header-right">
+        <div class="profile-wrapper">
+          <div class="user-avatar" id="user-avatar" title="Admin" onclick="toggleProfilePanel(event)">
+            <i data-lucide="shield" id="header-avatar-icon"></i>
+          </div>
+          <div class="profile-panel" id="profile-panel">
+            <div class="profile-header">
+              <span id="profile-dropdown-name" class="profile-dropdown-name">Admin</span><br />
+              <span id="profile-dropdown-username" class="profile-dropdown-username">@admin</span>
+            </div>
+            <div class="profile-content">
+              <button class="profile-menu-btn profile-menu-btn--logout" onclick="logout()">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="admin-main">
+
+      <!-- Hero -->
+      <section class="admin-hero">
+        <h1>Panel Admin</h1>
+        <p>Kelola kategori, pengguna, dan kompetisi pada platform TeamUp</p>
+      </section>
+
+      <!-- Stats -->
+      <div class="admin-stats" id="admin-stats">
+        <div class="stat-card">
+          <span class="stat-card-value" id="stat-users">0</span>
+          <span class="stat-card-label">Total Pengguna</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-value" id="stat-comps">0</span>
+          <span class="stat-card-label">Total Kompetisi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-value" id="stat-teams">0</span>
+          <span class="stat-card-label">Total Tim</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-value" id="stat-cats">0</span>
+          <span class="stat-card-label">Total Kategori</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab-btn admin-tab-btn--active" id="tab-kategori" onclick="switchAdminTab('kategori')">
+          <i data-lucide="tag" class="lucide-icon-sm"></i> Kelola Kategori
+        </button>
+        <button class="admin-tab-btn" id="tab-users" onclick="switchAdminTab('users')">
+          <i data-lucide="users" class="lucide-icon-sm"></i> Kelola Pengguna
+        </button>
+        <button class="admin-tab-btn" id="tab-comps" onclick="switchAdminTab('comps')">
+          <i data-lucide="trophy" class="lucide-icon-sm"></i> Kelola Kompetisi
+        </button>
+        <button class="admin-tab-btn" id="tab-reports" onclick="switchAdminTab('reports')">
+          <i data-lucide="alert-triangle" class="lucide-icon-sm"></i> Kelola Laporan
+        </button>
+      </div>
+
+      <!-- Section: Kategori -->
+      <section id="section-kategori">
+        <div class="admin-section">
+          <h2 class="admin-section-title"><i data-lucide="plus-circle" class="lucide-icon-md"></i> Tambah Kategori Baru</h2>
+          <form class="admin-form-row" onsubmit="tambahKategori(event)">
+            <div class="form-group">
+              <label for="input-kategori-baru">Nama Kategori</label>
+              <input type="text" id="input-kategori-baru" placeholder="Contoh: AI Innovation" required />
+            </div>
+            <button type="submit" class="btn-admin-add">Tambah</button>
+          </form>
+        </div>
+
+        <div class="admin-section">
+          <h2 class="admin-section-title"><i data-lucide="list" class="lucide-icon-md"></i> Daftar Kategori</h2>
+          <div class="kategori-grid" id="kategori-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Users -->
+      <section id="section-users" style="display: none;">
+        <div class="admin-section">
+          <h2 class="admin-section-title"><i data-lucide="users" class="lucide-icon-md"></i> Daftar Pengguna</h2>
+          <div class="table-container">
+            <table class="admin-table" id="users-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Kompetisi -->
+      <section id="section-comps" style="display: none;">
+        <div class="admin-section">
+          <h2 class="admin-section-title"><i data-lucide="trophy" class="lucide-icon-md"></i> Daftar Kompetisi</h2>
+          <div class="table-container">
+            <table class="admin-table" id="comps-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Kompetisi</th>
+                  <th>Penyelenggara</th>
+                  <th>Waktu Berakhir</th>
+                  <th>Kategori</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="comps-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Laporan -->
+      <section id="section-reports" style="display: none;">
+        <div class="admin-section">
+          <h2 class="admin-section-title"><i data-lucide="alert-triangle" class="lucide-icon-md"></i> Daftar Laporan</h2>
+          <div class="table-container">
+            <table class="admin-table" id="reports-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Pelapor</th>
+                  <th>Kompetisi</th>
+                  <th>Alasan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <!-- Modal User Profile -->
+    <div id="modal-user-profile" class="modal-overlay">
+      <div class="modal-content modal-content--sm">
+        <div class="modal-header">
+          <h2>Detail Pengguna</h2>
+          <button class="modal-close-btn" onclick="closeUserDetailModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body modal-body--centered">
+          <div class="avatar-container avatar-container--lg">
+            <i data-lucide="user" id="view-avatar-icon" class="icon-profile"></i>
+            <img id="view-avatar-img" class="avatar-img" src="" alt="Avatar User" />
+          </div>
+          <h3 id="view-nama" class="view-profile-name">Nama User</h3>
+          <p id="view-username" class="view-profile-username">@username</p>
+          
+          <div class="profile-desc-box">
+            <span class="profile-desc-label"><i data-lucide="info" class="profile-desc-icon"></i> Deskripsi</span>
+            <p id="view-deskripsi" class="profile-desc-text">Belum ada deskripsi.</p>
+          </div>
+          
+          <div id="view-socials" style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+            <!-- Social links will be injected here -->
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content: center;">
+          <button class="btn-modal-cancel" onclick="closeUserDetailModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Modal Report Detail -->
+    <div id="modal-report-detail" class="modal-overlay">
+      <div class="modal-content modal-content--sm">
+        <div class="modal-header">
+          <h2>Detail Laporan</h2>
+          <button class="modal-close-btn" onclick="closeReportDetailModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+            <div>
+              <span class="profile-desc-label">Pelapor:</span>
+              <strong id="view-report-reporter" style="color: var(--neutralBl);">@user</strong>
+            </div>
+            <div>
+              <span class="profile-desc-label">Kompetisi:</span>
+              <strong id="view-report-compName" style="color: var(--neutralBl);">Nama Kompetisi</strong>
+            </div>
+            <div>
+              <span class="profile-desc-label">Alasan Laporan:</span>
+              <strong id="view-report-reason" style="color: var(--red-500);">Spam</strong>
+            </div>
+            <div>
+              <span class="profile-desc-label">Tanggal Dilaporkan:</span>
+              <strong id="view-report-date" style="color: var(--neutralBl);">-</strong>
+            </div>
+          </div>
+          <div class="profile-desc-box">
+            <span class="profile-desc-label"><i data-lucide="align-left" class="profile-desc-icon"></i> Deskripsi Tambahan</span>
+            <p id="view-report-desc" class="profile-desc-text" style="white-space: pre-wrap;">-</p>
+          </div>
+        </div>
+        <div class="modal-footer" style="display: flex; justify-content: space-between;">
+          <button class="btn-danger-sm" id="btn-hapus-laporan" style="background-color: var(--red-500); border-color: var(--neutralBl); color: white; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.5rem 1rem;">
+            <i data-lucide="trash-2" class="lucide-icon-xs"></i> Hapus Laporan
+          </button>
+          <button class="btn-modal-cancel" onclick="closeReportDetailModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Competition Detail -->
+    <div id="modal-comp-detail" class="modal-overlay">
+      <div class="modal-content modal-content--wide">
+        <div class="modal-header">
+          <h2>Detail Kompetisi</h2>
+          <button class="modal-close-btn" onclick="closeCompDetailModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="edit-poster-wrapper" style="margin-bottom: 1rem;">
+            <div id="view-comp-poster-container" class="edit-poster-container" style="border: 2px solid var(--neutralBl);">
+              <i data-lucide="image" id="view-comp-poster-icon" class="edit-poster-icon"></i>
+              <img id="view-comp-poster-img" class="edit-poster-img" src="" alt="Poster" />
+            </div>
+          </div>
+          
+          <h3 id="view-comp-nama" style="font-size: 1.5rem; font-weight: 800; color: var(--neutralBl); margin-bottom: 0.5rem; text-align: center;">Nama Kompetisi</h3>
+          
+          <div class="profile-desc-box">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <span class="profile-desc-label">Penyelenggara</span>
+                <p id="view-comp-host" style="font-weight: 700; color: var(--neutralBl); margin: 0;">@host</p>
+              </div>
+              <div>
+                <span class="profile-desc-label">Waktu Berakhir</span>
+                <p id="view-comp-deadline" style="font-weight: 700; color: var(--neutralBl); margin: 0;">-</p>
+              </div>
+              <div>
+                <span class="profile-desc-label">Kategori</span>
+                <p id="view-comp-kategori" style="font-weight: 700; color: var(--neutralBl); margin: 0;">-</p>
+              </div>
+              <div>
+                <span class="profile-desc-label">Lokasi</span>
+                <p id="view-comp-lokasi" style="font-weight: 700; color: var(--neutralBl); margin: 0;">-</p>
+              </div>
+              <div>
+                <span class="profile-desc-label">PrizePool</span>
+                <p id="view-comp-prize" style="font-weight: 700; color: var(--primary); margin: 0;">-</p>
+              </div>
+              <div>
+                <span class="profile-desc-label">Media Sosial</span>
+                <div id="view-comp-medsos">-</div>
+              </div>
+            </div>
+            <span class="profile-desc-label"><i data-lucide="align-left" class="profile-desc-icon"></i> Deskripsi</span>
+            <p id="view-comp-deskripsi" class="profile-desc-text" style="white-space: pre-wrap;">Belum ada deskripsi.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-cancel" onclick="closeCompDetailModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="dash-footer">
+      <div class="footer-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="dashboard-admin.html">Panel Admin</a>
+        <a href="#" onclick="logout(); return false;" style="color: #e53e3e; font-weight: 700;">Keluar</a>
+      </nav>
+    </footer>
+
+    <script src="../Assets/JS/auth.js"></script>
+    <script src="../Assets/JS/dashboard-admin.js"></script>
+  </body>
+</html>

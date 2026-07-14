@@ -8,53 +8,100 @@
     <link rel="stylesheet" href="../Assets/CSS/reset.css" />
     <link rel="stylesheet" href="../Assets/CSS/variables.css" />
     <link rel="stylesheet" href="../Assets/CSS/animations.css" />
+    <link rel="stylesheet" href="../Assets/CSS/components.css" />
     <link rel="stylesheet" href="../Assets/CSS/auth.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body class="auth-page">
+    <header class="dash-header" style="position: absolute; width: 100%; top: 0; left: 0; z-index: 100; box-sizing: border-box; padding: 1rem 7%; background-color: var(--bg-color); border-bottom: 2px solid var(--neutralBl); box-shadow: 0px 4px 0px var(--neutralBl); display: flex; justify-content: space-between; align-items: center;">
+      <div class="dash-logo" style="cursor: pointer;" onclick="window.location.href='../index.html'">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" style="width: 10rem; height: auto; object-fit: contain;" />
+      </div>
+      <div class="container-login" style="display: flex; gap: 1rem; align-items: center;">
+        <a href="login.html" style="font-family: var(--font-base); font-size: 0.95rem; font-weight: 700; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; border-radius: 6px; padding: 0.5rem 1.8rem; line-height: 1.5; background-color: var(--primary); border: 2px solid var(--neutralBl); color: var(--white); box-shadow: 3px 3px 0px var(--neutralBl); transition: transform 0.1s, box-shadow 0.1s;">Masuk</a>
+        <a href="register.html" style="font-family: var(--font-base); font-size: 0.95rem; font-weight: 700; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; border-radius: 6px; padding: 0.5rem 1.8rem; line-height: 1.5; background-color: var(--white); border: 2px solid var(--neutralBl); color: var(--neutralBl); box-shadow: 3px 3px 0px var(--neutralBl); transition: transform 0.1s, box-shadow 0.1s;">Daftar</a>
+      </div>
+    </header>
+    <div class="auth-card" style="max-width: 480px;">
+      <h1 id="reg-title">Daftar Akun Baru</h1>
 
-    <div class="auth-card">
-      <h1>Register Peserta</h1>
+      <!-- Role Selector -->
+      <div class="role-selector" id="role-selector">
+        <div class="role-card role-card--active" id="role-peserta" onclick="selectRole('peserta')">
+          <div class="role-card-icon"><i data-lucide="search" class="role-icon"></i></div>
+          <div class="role-card-info">
+            <strong>Pencari Tim</strong>
+            <span>Cari kompetisi, gabung tim & raih kemenangan</span>
+          </div>
+        </div>
+        <div class="role-card" id="role-host" onclick="selectRole('host')">
+          <div class="role-card-icon"><i data-lucide="megaphone" class="role-icon"></i></div>
+          <div class="role-card-info">
+            <strong>Pembuat Kompetisi</strong>
+            <span>Buat & kelola event kompetisi Anda</span>
+          </div>
+        </div>
+      </div>
 
-      <!-- Pesan error -->
-      <div id="auth-error" class="auth-error" style="display:none;"></div>
-
+      <div id="auth-error" class="auth-error"></div>
       <form class="auth-form" onsubmit="return false;">
-        <!-- Nama -->
         <div class="form-group">
           <label for="reg-nama">Nama</label>
           <input type="text" id="reg-nama" placeholder="Ryan Permana" autocomplete="name" />
         </div>
-
-        <!-- Username -->
         <div class="form-group">
           <label for="reg-username">Username</label>
           <input type="text" id="reg-username" placeholder="Masukan Username" autocomplete="username" />
         </div>
-
-        <!-- Password -->
         <div class="form-group">
           <label for="reg-password">Password</label>
           <input type="password" id="reg-password" placeholder="Masukan Password" autocomplete="new-password" />
         </div>
-
-        <!-- Link ke Login -->
         <a href="login.html" class="auth-link">Punya Akun? Login</a>
-
-        <!-- Daftar sebagai Peserta -->
-        <button type="button" class="btn-primary-full" onclick="handleRegister('peserta')">
+        <button type="button" id="btn-main-reg" class="btn-primary-full" onclick="submitRegister()">
           Daftar
-        </button>
-
-        <!-- Daftar sebagai Vendor -->
-        <button type="button" class="btn-outline-full" onclick="handleRegister('vendor')">
-          Daftar Sebagai Vendor
         </button>
       </form>
     </div>
-
     <script src="../Assets/JS/auth.js"></script>
+    <script>
+      let selectedRole = 'peserta';
+
+      function selectRole(role) {
+        selectedRole = role;
+        const pesertaCard = document.getElementById('role-peserta');
+        const hostCard = document.getElementById('role-host');
+        const title = document.getElementById('reg-title');
+
+        pesertaCard.classList.remove('role-card--active');
+        hostCard.classList.remove('role-card--active');
+
+        if (role === 'peserta') {
+          pesertaCard.classList.add('role-card--active');
+          title.textContent = 'Daftar Sebagai Pencari Tim';
+        } else {
+          hostCard.classList.add('role-card--active');
+          title.textContent = 'Daftar Sebagai Pembuat Kompetisi';
+        }
+      }
+
+      function submitRegister() {
+        handleRegister(selectedRole);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        if (role === 'host') {
+          selectRole('host');
+        } else {
+          selectRole('peserta');
+        }
+        if (window.lucide) lucide.createIcons();
+      });
+    </script>
   </body>
 </html>

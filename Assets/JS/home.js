@@ -1,156 +1,77 @@
-/* ============================================================
-   HOME.JS — Fungsionalitas halaman utama (search kompetisi)
-   ============================================================ */
+const VENDOR_COMP_KEY = 'teamup_vendor_competitions';
 
-// ===== DATA KOMPETISI =====
-const allCompetitions = [
-  {
-    nama: 'UI/UX Design Challenge 2025',
-    deskripsi: 'Kompetisi desain antarmuka pengguna tingkat nasional. Tampilkan kreativitas dan kemampuan desainmu untuk menciptakan solusi terbaik.',
-    waktu: '20 Juni 2025',
-    tipe: 'Online',
-    prize: 'Rp. 5.000.000',
-    kategori: 'UIUX Design',
-  },
-  {
-    nama: 'Web Developer Hackathon',
-    deskripsi: 'Hackathon pengembangan web selama 48 jam. Bangun aplikasi inovatif menggunakan teknologi web terkini bersama timmu.',
-    waktu: '15 Juli 2025',
-    tipe: 'Hybrid',
-    prize: 'Rp. 10.000.000',
-    kategori: 'Web Developer',
-  },
-  {
-    nama: 'Find The Flag CTF Competition',
-    deskripsi: 'Capture The Flag competition untuk para ahli keamanan siber. Pecahkan tantangan kriptografi, web exploitation, dan reverse engineering.',
-    waktu: '1 Agustus 2025',
-    tipe: 'Online',
-    prize: 'Rp. 7.500.000',
-    kategori: 'Cybersecurity',
-  },
-  {
-    nama: 'Data Science Open Challenge',
-    deskripsi: 'Kompetisi analitik data dan machine learning. Gunakan dataset nyata untuk membangun model prediktif terbaik.',
-    waktu: '5 September 2025',
-    tipe: 'Online',
-    prize: 'Rp. 8.000.000',
-    kategori: 'Data Science',
-  },
-  {
-    nama: 'Mobile App Design Sprint',
-    deskripsi: 'Desain aplikasi mobile dalam waktu 72 jam. Ciptakan prototipe yang intuitif dan menarik untuk pengguna masa kini.',
-    waktu: '10 Oktober 2025',
-    tipe: 'Online',
-    prize: 'Rp. 6.000.000',
-    kategori: 'UIUX Design',
-  },
-  {
-    nama: 'Backend Engineering Competition',
-    deskripsi: 'Tantangan rekayasa backend: desain API, optimasi database, dan arsitektur sistem berskala tinggi.',
-    waktu: '20 Oktober 2025',
-    tipe: 'Online',
-    prize: 'Rp. 9.000.000',
-    kategori: 'Web Developer',
-  },
-];
+function getVendorCompetitions() {
+  return JSON.parse(localStorage.getItem(VENDOR_COMP_KEY) || '[]');
+}
 
-// ===== ELEMEN DOM =====
-const searchInput  = document.getElementById('search-input');
-const searchBtn    = document.getElementById('search-btn');
-const compList     = document.getElementById('competition-list');
-const searchResult = document.getElementById('search-result-info');
+function getAllCompetitions() {
+  return getVendorCompetitions().map(competition => ({
+    nama: competition.nama,
+    vendorUsername: competition.vendorUsername,
+    deskripsi: competition.deskripsi || 'Belum ada deskripsi.',
+    waktu: competition.deadline || 'Segera',
+    tipe: competition.lokasi || 'Online',
+    prize: competition.prize || '-',
+    medsos: competition.medsos || '',
+    kategori: Array.isArray(competition.kategori) ? competition.kategori.join(', ') : (competition.kategori || 'Umum'),
+    posterBase64: competition.posterBase64 || null,
+  }));
+}
 
-// ===== RENDER KARTU =====
+const compList = document.getElementById('competition-list');
+
 function renderCards(list) {
   if (list.length === 0) {
-    compList.innerHTML = `
-      <div class="search-empty">
-        <span class="search-empty-icon">🔍</span>
-        <p>Tidak ada kompetisi yang cocok dengan "<strong>${searchInput.value}</strong>"</p>
-        <button class="btn-reset-search" onclick="resetSearch()">Tampilkan Semua</button>
-      </div>`;
+    compList.innerHTML = `<div class="search-empty">
+          <span class="search-empty-icon"><i data-lucide="clipboard-list" class="search-empty-icon-lucide"></i></span>
+          <p>Belum ada kompetisi yang tersedia saat ini.</p>
+        </div>`;
     return;
   }
-
-  compList.innerHTML = list.map(c => `
-    <div class="card" data-nama="${c.nama.toLowerCase()}" data-kategori="${c.kategori.toLowerCase()}">
-      <div class="card-image"></div>
-      <div class="card-body">
-        <h3>${highlight(c.nama)}</h3>
-        <p>${c.deskripsi}</p>
-        <div class="card-meta">
-          <div class="meta-item"><strong>Waktu Kompetisi</strong></div>
-          <div class="meta-item">${c.tipe}</div>
-          <div class="meta-item">Prize Pools : ${c.prize}</div>
+  const allRegistrations = JSON.parse(localStorage.getItem('teamup_registrations') || '[]');
+  
+  compList.innerHTML = list.map(competition => {
+    const posterHtml = competition.posterBase64
+      ? `<img src="${competition.posterBase64}" alt="Poster" class="card-img-fit">`
+      : ``;
+      
+    let shortDesc = competition.deskripsi;
+    if (shortDesc.length > 150) {
+      shortDesc = shortDesc.substring(0, 150) + '...';
+    }
+    
+    let registeredCount = 0;
+    for (let registration of allRegistrations) {
+      if (registration.compName === competition.nama && registration.compVendor === competition.vendorUsername) {
+        registeredCount++;
+      }
+    }
+      
+    return `
+    <div class="comp-card" style="margin-bottom: 1.5rem;">
+      <div class="comp-card-image">${posterHtml}</div>
+      <div class="comp-card-body">
+        <h3>${competition.nama}</h3>
+        <p>${shortDesc}</p>
+        <div class="comp-card-meta">
+          <div class="meta-row meta-row--flex"><i data-lucide="calendar" class="lucide-icon-sm"></i> <strong>${competition.waktu}</strong></div>
+          <div class="meta-row meta-row--flex"><i data-lucide="map-pin" class="lucide-icon-sm"></i> ${competition.tipe}</div>
+          <div class="meta-row meta-row--flex"><i data-lucide="trophy" class="lucide-icon-sm"></i> Prize Pools : ${competition.prize}</div>
+          <div class="meta-row meta-row--flex"><i data-lucide="tag" class="lucide-icon-sm"></i> ${competition.kategori}</div>
+          <div class="meta-row meta-row--flex"><i data-lucide="users" class="lucide-icon-sm"></i> Pendaftar : ${registeredCount} Tim</div>
         </div>
-        <div class="card-footer">
-          <a href="pages/login.html" class="btn-detail">Lihat Detail</a>
+        <div class="comp-card-footer" style="display: flex; gap: 0.5rem;">
+          <a href="pages/login.html" class="btn-lihat-detail" style="flex: 1; text-align: center;">Lihat Detail</a>
+          ` + (competition.medsos ? `<a href="${competition.medsos}" target="_blank" class="btn-lihat-detail" style="flex: 1; background-color: var(--white); color: var(--neutralBl); display: flex; justify-content: center; align-items: center; gap: 0.5rem; text-decoration: none;"><i data-lucide="external-link" class="lucide-icon-sm"></i> Postingan</a>` : `<a href="#" onclick="alert('Vendor belum menambahkan link media sosial untuk kompetisi ini.'); return false;" class="btn-lihat-detail" style="flex: 1; background-color: #f1f5f9; color: var(--neutralLight); display: flex; justify-content: center; align-items: center; gap: 0.5rem; text-decoration: none; cursor: not-allowed;"><i data-lucide="external-link" class="lucide-icon-sm"></i> Postingan</a>`) + `
         </div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
-// ===== HIGHLIGHT TEKS YANG COCOK =====
-let currentQuery = '';
-function highlight(text) {
-  if (!currentQuery) return text;
-  const regex = new RegExp(`(${currentQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  return text.replace(regex, '<mark>$1</mark>');
-}
-
-// ===== FUNGSI SEARCH =====
-function doSearch() {
-  currentQuery = searchInput.value.trim();
-  const q = currentQuery.toLowerCase();
-
-  if (!q) {
-    resetSearch();
-    return;
-  }
-
-  const filtered = allCompetitions.filter(c =>
-    c.nama.toLowerCase().includes(q) ||
-    c.kategori.toLowerCase().includes(q) ||
-    c.deskripsi.toLowerCase().includes(q)
-  );
-
-  // Update info hasil pencarian
-  searchResult.textContent = filtered.length > 0
-    ? `Menampilkan ${filtered.length} hasil untuk "${currentQuery}"`
-    : '';
-  searchResult.style.display = filtered.length > 0 ? 'block' : 'none';
-
-  renderCards(filtered);
-
-  // Scroll ke hasil
-  compList.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function resetSearch() {
-  currentQuery = '';
-  searchInput.value = '';
-  searchResult.style.display = 'none';
-  renderCards(allCompetitions);
-}
-
-// ===== EVENT LISTENERS =====
 document.addEventListener('DOMContentLoaded', () => {
-  // Render semua kompetisi saat halaman dimuat
-  renderCards(allCompetitions);
-
-  // Search saat tekan Enter
-  searchInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter') doSearch();
-  });
-
-  // Real-time search saat mengetik
-  searchInput.addEventListener('input', () => {
-    if (searchInput.value === '') resetSearch();
-  });
-
-  // Klik tombol Cari Kompetisi
-  searchBtn.addEventListener('click', doSearch);
-
-  // Init lucide icons
+  renderCards(getAllCompetitions());
   lucide.createIcons();
 });
+
+

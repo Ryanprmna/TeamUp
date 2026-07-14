@@ -1,11 +1,6 @@
-/* ============================================================
-   AUTH.JS — Logika Register & Login (localStorage)
-   ============================================================ */
-
 const STORAGE_KEY = 'teamup_users';
 const SESSION_KEY = 'teamup_session';
 
-/* ---------- Helpers ---------- */
 function getUsers() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 }
@@ -28,26 +23,22 @@ function clearSession() {
 }
 
 function showError(id, message) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = message;
-  el.style.display = 'block';
-  setTimeout(() => { el.style.display = 'none'; }, 4000);
+  const errorElement = document.getElementById(id);
+  if (!errorElement) return;
+  errorElement.textContent = message;
+  errorElement.style.display = 'block';
+  setTimeout(() => { errorElement.style.display = 'none'; }, 4000);
 }
 
-/**
- * Deteksi apakah kita sedang di folder pages/ atau di root.
- * Digunakan untuk membuat path redirect yang benar.
- */
 function isInPages() {
   return window.location.pathname.includes('/pages/');
 }
 
 function getDashboardPath(role) {
   const base = isInPages() ? '' : 'pages/';
-  return role === 'vendor'
-    ? base + 'dashboard-vendor.html'
-    : base + 'dashboard-peserta.html';
+  if (role === 'admin') return base + 'dashboard-admin.html';
+  if (role === 'host') return base + 'dashboard-host.html';
+  return base + 'dashboard-peserta.html';
 }
 
 function getLoginPath() {
@@ -58,74 +49,102 @@ function redirectByRole(role) {
   window.location.href = getDashboardPath(role);
 }
 
-/* ---------- Register ---------- */
 function handleRegister(role) {
   const nama = (document.getElementById('reg-nama')?.value || '').trim();
   const username = (document.getElementById('reg-username')?.value || '').trim();
   const password = (document.getElementById('reg-password')?.value || '').trim();
-
   if (!username || !password) {
     showError('auth-error', 'Username dan Password wajib diisi!');
     return;
   }
-
   const users = getUsers();
-
-  if (users.find(u => u.username === username)) {
-    showError('auth-error', 'Username sudah digunakan, coba yang lain.');
+  if (username.toLowerCase() === 'admin' || users.find(existingUser => existingUser.username.toLowerCase() === username.toLowerCase())) {
+    showError('auth-error', 'Username sudah digunakan atau tidak valid, coba yang lain.');
     return;
   }
-
   const newUser = { nama: nama || username, username, password, role };
   users.push(newUser);
   saveUsers(users);
-
-  // Arahkan ke login, tampilkan banner sukses
   window.location.href = 'login.html?registered=1';
 }
 
-/* ---------- Login ---------- */
 function handleLogin() {
   const username = (document.getElementById('login-username')?.value || '').trim();
   const password = (document.getElementById('login-password')?.value || '').trim();
-
   if (!username || !password) {
     showError('auth-error', 'Username dan Password wajib diisi!');
     return;
   }
+  // Admin built-in account
+  if (username === 'admin' && password === 'admin123') {
+    const adminUser = { nama: 'Admin Platform', username: 'admin', role: 'admin' };
+    setSession(adminUser);
+    redirectByRole('admin');
+    return;
+  }
 
   const users = getUsers();
-  const user = users.find(u => u.username === username && u.password === password);
-
+  const user = users.find(matchedUser => matchedUser.username === username && matchedUser.password === password);
   if (!user) {
     showError('auth-error', 'Username atau Password salah.');
     return;
+  }
+
+  if (user.status === 'suspended') {
+    showError('auth-error', 'Akun Anda telah dinonaktifkan oleh Admin.');
+    return;
+  }
+
+  // Migrate old vendor role to host
+  if (user.role === 'vendor') {
+    user.role = 'host';
+    const allUsers = getUsers();
+    const idx = allUsers.findIndex(u => u.username === user.username);
+    if (idx > -1) {
+      allUsers[idx].role = 'host';
+      saveUsers(allUsers);
+    }
   }
 
   setSession(user);
   redirectByRole(user.role);
 }
 
-/* ---------- Logout ---------- */
+
 function logout() {
   clearSession();
   window.location.href = isInPages() ? '../index.html' : 'index.html';
 }
 
-/* ---------- Guard: wajib login ---------- */
 function requireAuth(expectedRole) {
   const user = getSession();
-
   if (!user) {
     window.location.href = getLoginPath();
     return null;
   }
-
   if (expectedRole && user.role !== expectedRole) {
-    // User login dengan role berbeda, redirect ke dashboard yang sesuai
+    // Allow vendor users on host pages (migration)
+    if (expectedRole === 'host' && user.role === 'vendor') {
+      return user;
+    }
     redirectByRole(user.role);
     return null;
   }
-
   return user;
 }
+
+
+
+// Data Migration for UI/UX Design category
+(function() {
+  const migrateData = (key) => {
+    const data = localStorage.getItem(key);
+    if (data && data.includes('UIUX Designer')) {
+      localStorage.setItem(key, data.replace(/UIUX Designer/g, 'UI/UX Design'));
+    }
+  };
+  migrateData('teamup_vendor_competitions');
+  migrateData('teamup_registrations');
+  migrateData('teamup_categories');
+  migrateData('teamup_teams');
+})();

@@ -134,17 +134,18 @@
 
 .comp-card {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.4rem;
   background-color: var(--white);
-  border: 1.5px solid var(--border-color);
+  border: 2px solid var(--neutralBl);
   border-radius: var(--radius-xl);
   padding: 1.3rem 1.5rem;
+  box-shadow: 4px 4px 0px var(--neutralBl);
 }
 .comp-card-img {
-  width: 155px;
-  min-width: 155px;
-  height: 120px;
+  width: 220px;
+  min-width: 220px;
+  height: 220px;
   background-color: var(--neutralBl);
   border-radius: var(--radius-lg);
   flex-shrink: 0;
@@ -161,19 +162,16 @@
   flex-direction: column;
 }
 .comp-card-body h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--neutralBl);
   margin-bottom: 0.45rem;
 }
 .comp-card-body > p {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--neutralLight);
   line-height: 1.6;
   margin-bottom: 0.75rem;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .comp-card-meta {
   display: flex;
@@ -203,6 +201,11 @@
 .btn-lihat-detail:hover {
   background-color: var(--neutralBl);
   color: var(--white);
+}
+
+.btn-lihat-detail:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--neutralBl) !important;
 }
 
 /* ---- Lihat Lainnya ---- */
@@ -244,16 +247,23 @@
 
 /* ============ BUAT EVENT FORM ============ */
 .form-section {
-  background-color: var(--white);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-2xl);
-  padding: 2rem;
-  margin-top: 0.5rem;
+  background-color: var(--card-bg);
+  border: 2px solid var(--neutralBl);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  margin-top: 1rem;
 }
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.2rem 2rem;
+  gap: 2rem;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 .form-group {
   display: flex;
@@ -268,19 +278,23 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
-  padding: 0.6rem 0.9rem;
-  border: 1.5px solid var(--border-gray);
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--neutralBl);
+  box-shadow: 3px 3px 0px var(--neutralBl);
   border-radius: var(--radius-md);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-family: var(--font-base);
   color: var(--neutralBl);
   background-color: var(--white);
   outline: none;
+  transition: all 0.2s;
 }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--primary);
+  box-shadow: 2px 2px 0px var(--primary);
+  transform: translate(1px, 1px);
 }
 .form-group textarea {
   resize: vertical;
@@ -302,13 +316,53 @@
   color: var(--neutralBl);
   cursor: pointer;
 }
+.checkbox-item input[type="radio"],
 .checkbox-item input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--primary);
-  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--neutralBl);
+  border-radius: 4px;
+  background-color: var(--white);
   padding: 0;
-  border: none;
+  margin: 0;
+  box-shadow: none !important;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  outline: none;
+  transition: all 0.2s;
+  transform: none !important;
+}
+
+.checkbox-item input[type="radio"]:hover,
+.checkbox-item input[type="checkbox"]:hover {
+  border-color: var(--primary);
+}
+
+.checkbox-item input[type="radio"]:checked,
+.checkbox-item input[type="checkbox"]:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox-item input[type="radio"]:checked::after,
+.checkbox-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-item input[type="radio"]:focus,
+.checkbox-item input[type="checkbox"]:focus {
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--primary) !important;
 }
 .col-span-2 {
   grid-column: span 2;
@@ -356,7 +410,8 @@
 /* ============ FOOTER ============ */
 .dash-footer {
   background-color: var(--bg-color);
-  border-top: 1.5px solid var(--border-color);
+  border-top: 2px solid var(--neutralBl);
+  box-shadow: 0px -4px 0px var(--neutralBl);
   padding: 1.5rem var(--page-padding-x);
   display: flex;
   justify-content: space-between;
@@ -380,6 +435,76 @@
   text-decoration: none;
   font-weight: 500;
 }
+.btn-disabled {
+  background-color: var(--border-color) !important;
+  color: var(--neutralLight) !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  opacity: 0.7;
+}
+
 .dash-footer .footer-links a:hover {
   color: var(--primary);
 }
+
+/* ============ KATEGORI MANAGEMENT ============ */
+.btn-nav {
+  background-color: transparent;
+  color: var(--neutralLight);
+  border: none;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.btn-nav:hover {
+  color: var(--primary);
+}
+
+.kategori-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kategori-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--white);
+  border: 2px solid var(--neutralBl);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  box-shadow: 2px 2px 0px var(--neutralBl);
+}
+.kategori-item-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--neutralBl);
+}
+
+.btn-delete-kategori {
+  background-color: var(--white);
+  color: #ef4444;
+  border: 1.5px solid #ef4444;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-delete-kategori:hover {
+  background-color: #ef4444;
+  color: var(--white);
+}
+
+
+
+
+

@@ -1,0 +1,236 @@
+/* ===== Admin Dashboard Styles ===== */
+
+.admin-page {
+  font-family: var(--font-base);
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+.admin-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 5%;
+}
+
+.admin-hero {
+  text-align: center;
+  padding: 2.5rem 0 2rem;
+}
+
+.admin-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--neutralBl);
+  margin-bottom: 0.5rem;
+}
+
+.admin-hero p {
+  color: var(--neutralLight);
+  font-size: 0.95rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Admin Tabs */
+.admin-tabs {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.admin-tab-btn {
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--neutralBl);
+  border: 2px solid var(--neutralBl) !important;
+  box-shadow: 3px 3px 0px var(--neutralBl) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.admin-tab-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px var(--neutralBl) !important;
+}
+
+.admin-tab-btn--active {
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 3px 3px 0px var(--neutralBl) !important;
+}
+
+/* Stats Cards */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 2px solid var(--neutralBl);
+  box-shadow: 4px 4px 0px var(--neutralBl);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--neutralBl);
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--neutralLight);
+}
+
+/* Section cards */
+.admin-section {
+  margin-bottom: 2.5rem;
+}
+
+.admin-section-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--neutralBl);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Form section */
+.admin-form-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.admin-form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.admin-form-row label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--neutralBl);
+  margin-bottom: 0.3rem;
+}
+
+.admin-form-row input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+}
+
+.btn-admin-add {
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--primary);
+  color: var(--white);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Kategori List */
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.kategori-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: var(--white);
+  border: 2px solid var(--neutralBl);
+  box-shadow: 3px 3px 0px var(--neutralBl);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--neutralBl);
+}
+
+.kategori-chip .btn-delete-chip {
+  background: none;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  color: var(--red-500);
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.kategori-chip .btn-delete-chip:active {
+  transform: scale(0.9) !important;
+  box-shadow: none !important;
+}
+
+/* Table container for scroll */
+.table-container {
+  overflow-x: auto;
+  border: 2px solid var(--neutralBl);
+  box-shadow: 4px 4px 0px var(--neutralBl);
+}
+
+.table-container .admin-table {
+  border: none;
+  box-shadow: none;
+}
+
+/* Empty state */
+.admin-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--neutralLight);
+  background: var(--white);
+  border: 2px solid var(--neutralBl);
+  box-shadow: 4px 4px 0px var(--neutralBl);
+}
+
+.admin-empty-icon {
+  margin-bottom: 0.5rem;
+}
+
+.admin-empty p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .admin-form-row {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .kategori-grid {
+    grid-template-columns: 1fr;
+  }
+}

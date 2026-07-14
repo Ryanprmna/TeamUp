@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../Assets/CSS/reset.css" />
     <link rel="stylesheet" href="../Assets/CSS/variables.css" />
     <link rel="stylesheet" href="../Assets/CSS/animations.css" />
+    <link rel="stylesheet" href="../Assets/CSS/components.css" />
     <link rel="stylesheet" href="../Assets/CSS/auth.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,23 +18,24 @@
     />
   </head>
   <body class="auth-page">
+    <header class="dash-header" style="position: absolute; width: 100%; top: 0; left: 0; z-index: 100; box-sizing: border-box; padding: 1rem 7%; background-color: var(--bg-color); border-bottom: 2px solid var(--neutralBl); box-shadow: 0px 4px 0px var(--neutralBl); display: flex; justify-content: space-between; align-items: center;">
+      <div class="dash-logo" style="cursor: pointer;" onclick="window.location.href='../index.html'">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" style="width: 10rem; height: auto; object-fit: contain;" />
+      </div>
+      <div class="container-login" style="display: flex; gap: 1rem; align-items: center;">
+        <a href="login.html" style="font-family: var(--font-base); font-size: 0.95rem; font-weight: 700; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; border-radius: 6px; padding: 0.5rem 1.8rem; line-height: 1.5; background-color: var(--primary); border: 2px solid var(--neutralBl); color: var(--white); box-shadow: 3px 3px 0px var(--neutralBl); transition: transform 0.1s, box-shadow 0.1s;">Masuk</a>
+        <a href="register.html" style="font-family: var(--font-base); font-size: 0.95rem; font-weight: 700; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; border-radius: 6px; padding: 0.5rem 1.8rem; line-height: 1.5; background-color: var(--white); border: 2px solid var(--neutralBl); color: var(--neutralBl); box-shadow: 3px 3px 0px var(--neutralBl); transition: transform 0.1s, box-shadow 0.1s;">Daftar</a>
+      </div>
+    </header>
     <div class="auth-card">
-      <!-- Logo -->
       <div class="auth-logo">
         <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
       </div>
-
-      <h1>Masuk ke TeamUp</h1>
-      <p class="auth-subtitle">Tersedia untuk Peserta maupun Vendor</p>
-
-      <!-- Pesan sukses register -->
-      <div id="auth-success" class="auth-success" style="display: none">
-        ✅ Akun berhasil dibuat! Silakan login.
+      <h1 id="login-title">Masuk ke TeamUp</h1>
+      <div id="auth-success" class="auth-success">
+        Akun berhasil dibuat! Silakan login.
       </div>
-
-      <!-- Pesan error -->
-      <div id="auth-error" class="auth-error" style="display: none"></div>
-
+      <div id="auth-error" class="auth-error"></div>
       <form class="auth-form" onsubmit="return false;">
         <div class="form-group">
           <label for="login-username">Username</label>
@@ -44,7 +46,6 @@
             autocomplete="username"
           />
         </div>
-
         <div class="form-group">
           <label for="login-password">Password</label>
           <input
@@ -54,34 +55,12 @@
             autocomplete="current-password"
           />
         </div>
-
-        <a href="register.html" class="auth-link">Belum punya akun? Daftar</a>
-
-        <!-- Tombol Login -->
+        <a href="register.html" class="auth-link" id="auth-register-link">Belum punya akun? Daftar</a>
         <button type="button" class="btn-primary-full" onclick="handleLogin()">
-          Login
-        </button>
-
-        <!-- Divider -->
-        <div class="auth-divider"><span>atau</span></div>
-
-        <!-- Daftar Vendor -->
-        <button
-          type="button"
-          class="btn-outline-full"
-          onclick="window.location.href = 'register.html'"
-        >
-          Daftar Sebagai Vendor
+          Masuk
         </button>
       </form>
-
-      <!-- Info role -->
-      <p class="auth-role-note">
-        🎯 <strong>Peserta</strong> — ikut kompetisi & join tim<br />
-        🏆 <strong>Vendor</strong> — buat & kelola event kompetisi
-      </p>
     </div>
-
     <script src="../Assets/JS/auth.js"></script>
     <script src="../Assets/JS/login.js"></script>
   </body>

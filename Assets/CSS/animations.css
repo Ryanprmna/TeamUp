@@ -1,12 +1,4 @@
-/* ============================================================
-   ANIMATIONS.CSS — Semua Transisi & Animasi
-   Pisahkan dari styling agar mudah dikelola
-   ============================================================ */
-
-/* ============ TRANSITIONS ============ */
-
-/* Navigasi & link */
-.dash-nav-link,
+﻿.dash-nav-link,
 .auth-link,
 .footer-links a,
 .dash-footer .footer-links a {
@@ -15,7 +7,6 @@
     color var(--transition-base);
 }
 
-/* Tombol utama */
 .btn-primary-full,
 .btn-buat-kompetisi,
 .btn-lihat-lainnya,
@@ -29,7 +20,6 @@
   transition: background-color var(--transition-base);
 }
 
-/* Tombol outline */
 .btn-outline-full,
 .btn-upload,
 .btn-reset-search {
@@ -39,7 +29,6 @@
     border-color var(--transition-base);
 }
 
-/* Filter chip */
 .chip {
   transition:
     background-color var(--transition-base),
@@ -47,17 +36,14 @@
     border-color var(--transition-base);
 }
 
-/* Icon button */
 .icon-btn {
   transition: background-color var(--transition-base);
 }
 
-/* User avatar */
 .user-avatar {
   transition: opacity var(--transition-base);
 }
 
-/* Input fields */
 .form-group input,
 .form-group select,
 .form-group textarea,
@@ -65,7 +51,6 @@
   transition: border-color var(--transition-base);
 }
 
-/* Header login/register buttons */
 header a.login,
 header a.register,
 header button {
@@ -75,9 +60,6 @@ header button {
     border-color var(--transition-base);
 }
 
-/* ============ HOVER TRANSFORMS ============ */
-
-/* Kartu kompetisi: naik sedikit */
 .comp-card,
 .card {
   transition:
@@ -91,7 +73,6 @@ header button {
   transform: translateY(-2px);
 }
 
-/* Kartu tim */
 .team-card {
   transition: box-shadow var(--transition-base);
 }
@@ -100,17 +81,17 @@ header button {
   box-shadow: var(--shadow-team);
 }
 
-/* ============ ANIMASI FADE-IN HALAMAN ============ */
-
 @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
-  to {
+
+to {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
 .auth-card {
@@ -124,20 +105,22 @@ header button {
   animation: fadeIn 0.25s var(--transition-base) both;
 }
 
-/* ============ ANIMASI SUKSES REGISTER ============ */
-
 @keyframes slideDown {
   from {
     opacity: 0;
     transform: translateY(-6px);
   }
-  to {
+
+to {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
 .auth-success,
 .auth-error {
   animation: slideDown 0.2s var(--transition-base) both;
 }
+
+

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabung Tim - TeamUp</title>
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/animations.css" />
+    <link rel="stylesheet" href="../Assets/CSS/components.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-layout.css" />
+    <link rel="stylesheet" href="../Assets/CSS/join-team.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+
+    <header class="dash-header">
+      <div class="dash-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="dash-nav" id="dash-nav-menu">
+        <a href="dashboard-peserta.html" class="dash-nav-link">Gabung Kompetisi</a>
+        <a href="join-team.html" class="dash-nav-link active">Gabung Tim</a>
+        <a href="buat-team.html" class="dash-nav-link">Buat Tim</a>
+      </nav>
+      <div class="dash-header-right">
+        <div class="notif-wrapper">
+          <button class="icon-btn" id="btn-notif" aria-label="Notifikasi" onclick="toggleNotifPanel(event)">
+            <i data-lucide="bell"></i>
+            <span class="notif-badge notif-badge--hidden" id="notif-badge">0</span>
+          </button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-header">
+              <span>Notifikasi</span>
+            </div>
+            <div class="notif-content" id="notif-content">
+              <p class="notif-empty">Belum ada notifikasi.</p>
+            </div>
+          </div>
+        </div>
+        <div class="profile-wrapper">
+          <div
+            class="user-avatar"
+            id="user-avatar"
+            title="Profil"
+            onclick="toggleProfilePanel(event)"
+          >
+            <i data-lucide="user" id="header-avatar-icon"></i>
+            <img
+              id="header-avatar-img"
+              class="header-avatar-img"
+              src=""
+              alt="Avatar"
+            />
+          </div>
+          <div
+            class="profile-panel"
+            id="profile-panel"
+          >
+            <div class="profile-header">
+              <span
+                id="profile-dropdown-name"
+                class="profile-dropdown-name"
+                >Nama User</span
+              ><br />
+              <span
+                id="profile-dropdown-username"
+                class="profile-dropdown-username"
+                >@username</span
+              >
+            </div>
+            <div class="profile-content">
+              <button
+                class="profile-menu-btn"
+                onclick="openProfileModal()"
+              >
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan Profil
+              </button>
+              <button
+                class="profile-menu-btn profile-menu-btn--logout"
+                onclick="logout()"
+              >
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn hamburger-btn" id="mobile-menu-btn" style="display: none;" onclick="toggleMobileMenu()">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <div
+      id="modal-settings"
+      class="modal-overlay"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Pengaturan Profil</h2>
+          <button
+            class="modal-close-btn"
+            onclick="closeProfileModal()"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="profile-edit-avatar-wrapper">
+            <div
+              id="preview-avatar-container"
+              class="avatar-container"
+            >
+              <i
+                data-lucide="user"
+                id="preview-avatar-icon"
+                class="icon-avatar-preview"
+              ></i>
+              <img
+                id="preview-avatar-img"
+                class="avatar-img"
+                src=""
+                alt="Preview"
+              />
+            </div>
+            <button
+              class="btn-ganti-foto"
+              onclick="document.getElementById('input-avatar').click()"
+            >
+              Ganti Foto
+            </button>
+            <input
+              type="file"
+              id="input-avatar"
+              accept="image/*"
+              class="input-hidden"
+              onchange="handleAvatarSelect(event)"
+            />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Username</label>
+            <input
+              type="text"
+              id="input-username"
+              disabled
+              class="modal-input modal-input--disabled"
+            />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Nama Lengkap</label>
+            <input
+              type="text"
+              id="input-nama"
+              placeholder="Masukkan nama lengkap"
+              class="modal-input"
+            />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Deskripsi Diri</label>
+            <textarea
+              id="input-deskripsi"
+              placeholder="Ceritakan sedikit tentang dirimu..."
+              class="modal-textarea"
+            ></textarea>
+          </div>
+          <div class="form-group form-group--modal-last">
+            <label class="modal-label">Link Portofolio / GitHub</label>
+            <input
+              type="url"
+              id="input-github"
+              placeholder="https://github.com/username"
+              class="modal-input"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn-modal-cancel"
+            onclick="closeProfileModal()"
+          >
+            Batal
+          </button>
+          <button
+            class="btn-modal-save"
+            onclick="saveProfile()"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="modal-user-profile"
+      class="modal-overlay"
+    >
+      <div class="modal-content modal-content--sm">
+        <div class="modal-header">
+          <h2>Profil Anggota</h2>
+          <button
+            class="modal-close-btn"
+            onclick="closeUserProfileModal()"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body modal-body--centered">
+          <div
+            id="view-avatar-container"
+            class="avatar-container avatar-container--lg"
+          >
+            <i
+              data-lucide="user"
+              id="view-avatar-icon"
+              class="icon-profile"
+            ></i>
+            <img
+              id="view-avatar-img"
+              class="avatar-img"
+              src=""
+              alt="Avatar"
+            />
+          </div>
+          <h3
+            id="view-nama"
+            class="view-profile-name"
+          >
+            Nama Pengguna
+          </h3>
+          <p
+            id="view-username"
+            class="view-profile-username"
+          >
+            @username
+          </p>
+          <div class="profile-desc-box">
+            <strong class="profile-desc-label"
+              ><i
+                data-lucide="info"
+                class="profile-desc-icon"
+              ></i>
+              Deskripsi</strong
+            >
+            <p
+              id="view-deskripsi"
+              class="profile-desc-text"
+            >
+              Belum ada deskripsi.
+            </p>
+          </div>
+          <a
+            id="view-github"
+            href="#"
+            target="_blank"
+            class="btn-github hidden"
+          >
+            <i data-lucide="github" class="icon-md"></i> Lihat
+            Portofolio / GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main class="dash-main">
+
+      <section class="join-hero">
+        <div class="join-hero-content">
+          <h1>Gabung Tim</h1>
+          <p>Temukan tim yang sesuai dengan keahlian dan minatmu.<br>Bergabunglah dan raih kemenangan bersama</p>
+        </div>
+        <div class="join-hero-image">
+          <img src="../Assets/images/JoinTeam.png" alt="Join Team Illustration" />
+        </div>
+      </section>
+
+      <section id="join-team" class="dash-section">
+        <h2 class="category-title" style="margin-bottom: 1.5rem;">Rekomendasi Tim</h2>
+        <div class="team-grid" id="team-list">
+        </div>
+      </section>
+    </main>
+
+    <footer class="dash-footer">
+      <div class="footer-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="dashboard-peserta.html">Gabung Kompetisi</a>
+        <a href="join-team.html">Gabung Tim</a>
+        <a href="buat-team.html">Buat Tim</a>
+        <a href="#" onclick="logout(); return false;">Keluar</a>
+      </nav>
+    </footer>
+    <script src="../Assets/JS/auth.js"></script>
+    <script src="../Assets/JS/dashboard-shared.js"></script>
+    <script src="../Assets/JS/join-team.js"></script>
+  </body>
+</html>
+
+

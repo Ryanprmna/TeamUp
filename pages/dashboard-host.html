@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Host - TeamUp</title>
+    <meta name="description" content="Dashboard untuk pembuat kompetisi di TeamUp." />
+    <link rel="stylesheet" href="../Assets/CSS/reset.css" />
+    <link rel="stylesheet" href="../Assets/CSS/variables.css" />
+    <link rel="stylesheet" href="../Assets/CSS/animations.css" />
+    <link rel="stylesheet" href="../Assets/CSS/components.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-layout.css" />
+    <link rel="stylesheet" href="../Assets/CSS/dashboard-vendor.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="dash-header">
+      <div class="dash-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+
+      <div class="dash-nav-center" style="display: flex; gap: 1rem;">
+        <button id="tab-event" class="btn-nav-active" onclick="switchHostTab('event')">Buat Kompetisi</button>
+        <button id="tab-pendaftar" class="btn-nav" onclick="switchHostTab('pendaftar')">Pendaftar</button>
+      </div>
+
+      <div class="dash-header-right">
+        <div class="notif-wrapper">
+          <button class="icon-btn" id="btn-notif" aria-label="Notifikasi" onclick="toggleNotifPanel(event)">
+            <i data-lucide="bell"></i>
+            <span class="notif-badge notif-badge--hidden" id="notif-badge">0</span>
+          </button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-header">
+              <span>Notifikasi</span>
+            </div>
+            <div class="notif-content" id="notif-content">
+              <p class="notif-empty">Belum ada notifikasi.</p>
+            </div>
+          </div>
+        </div>
+        <div class="profile-wrapper">
+          <div class="user-avatar" id="user-avatar" title="Profil" onclick="toggleProfilePanel(event)">
+            <i data-lucide="user" id="header-avatar-icon"></i>
+            <img id="header-avatar-img" class="header-avatar-img" src="" alt="Avatar" />
+          </div>
+          <div class="profile-panel" id="profile-panel">
+            <div class="profile-header">
+              <span id="profile-dropdown-name" class="profile-dropdown-name">Nama User</span><br />
+              <span id="profile-dropdown-username" class="profile-dropdown-username">@username</span>
+            </div>
+            <div class="profile-content">
+              <button class="profile-menu-btn" onclick="openProfileModal()">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan Profil
+              </button>
+              <button class="profile-menu-btn profile-menu-btn--logout" onclick="logout()">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Modal Pengaturan Profil -->
+    <div id="modal-settings" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Pengaturan Profil Host</h2>
+          <button class="modal-close-btn" onclick="closeProfileModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="profile-edit-avatar-wrapper">
+            <div id="preview-avatar-container" class="avatar-container">
+              <i data-lucide="user" id="preview-avatar-icon" class="icon-avatar-preview"></i>
+              <img id="preview-avatar-img" class="avatar-img" src="" alt="Preview" />
+            </div>
+            <button class="btn-ganti-foto" onclick="document.getElementById('input-avatar').click()">Ganti Logo</button>
+            <input type="file" id="input-avatar" accept="image/*" class="input-hidden" onchange="handleAvatarSelect(event)" />
+          </div>
+
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Username</label>
+            <input type="text" id="input-username" disabled class="modal-input modal-input--disabled" />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Nama Lengkap / Instansi</label>
+            <input type="text" id="input-nama" placeholder="Masukkan nama host" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Deskripsi</label>
+            <textarea id="input-deskripsi" placeholder="Ceritakan tentang Anda atau instansi..." class="modal-textarea"></textarea>
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Link Instagram</label>
+            <input type="url" id="input-instagram" placeholder="https://instagram.com/username" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal-last">
+            <label class="modal-label">Link TikTok</label>
+            <input type="url" id="input-tiktok" placeholder="https://tiktok.com/@username" class="modal-input" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-cancel" onclick="closeProfileModal()">Batal</button>
+          <button class="btn-modal-save" onclick="saveProfile()">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <div class="vendor-page">
+
+      <!-- Section: Event/Kompetisi -->
+      <section id="section-event">
+        <!-- Hero -->
+        <section class="vendor-hero">
+          <div class="vendor-hero-text">
+            <h1>Buat Event Kompetisi</h1>
+          </div>
+          <div class="vendor-hero-image">
+            <img src="../Assets/images/vendor-hero.png" alt="Host Hero" />
+          </div>
+        </section>
+
+        <!-- Kompetisi yang dibuat -->
+        <h2 class="section-heading">Kompetisi Yang Kamu Buat</h2>
+        <div class="comp-card-list" id="comp-card-list">
+          <!-- Dirender oleh JS -->
+        </div>
+        <div class="lihat-lainnya-wrap">
+          <button class="btn-lihat-lainnya">Lihat Lainnya</button>
+        </div>
+
+        <!-- Form Buat Kompetisi -->
+        <h2 class="section-heading">Buat Event Kompetisi</h2>
+        <div class="form-section">
+          <div class="form-grid">
+            <div class="form-column">
+              <div class="form-group">
+                <label for="comp-nama">Nama Event Kompetisi</label>
+                <input type="text" id="comp-nama" placeholder="Arballest Kompetisi" />
+              </div>
+              <div class="form-group" style="flex: 1; display: flex; flex-direction: column;">
+                <label for="comp-deskripsi">Deskripsi Kompetisi</label>
+                <textarea id="comp-deskripsi" placeholder="Deskripsi Kompetisi" style="flex: 1; min-height: 120px;"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="comp-kategori">Kategori Kompetisi</label>
+                <select id="comp-kategori">
+                  <option value="">Pilih Kategori</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-column">
+              <div class="form-group">
+                <label for="comp-deadline">Deadline Kompetisi</label>
+                <input type="date" id="comp-deadline" />
+              </div>
+              <div class="form-group">
+                <label for="comp-lokasi">Lokasi</label>
+                <input type="text" id="comp-lokasi" placeholder="Masukan Lokasi Kompetisi" />
+              </div>
+              <div class="form-group">
+                <label for="comp-prize">PrizePool</label>
+                <input type="text" id="comp-prize" placeholder="Masukan PrizePool" />
+              </div>
+              <div class="form-group">
+                <label for="comp-medsos">Link Media Sosial</label>
+                <input type="url" id="comp-medsos" placeholder="Misal: https://instagram.com/kompetisi" />
+              </div>
+              <div style="margin-top: auto; display: flex; flex-direction: column; gap: 0.8rem;">
+                <button class="btn-upload btn-upload--full" id="btn-upload-poster" type="button" style="width: 100%; justify-content: center; padding: 0.8rem;">
+                  <i data-lucide="upload"></i> Upload Poster
+                </button>
+                <input type="file" id="poster-input" accept="image/*" class="input-hidden" />
+                <button type="button" class="btn-buat-kompetisi btn-buat-kompetisi--no-margin" onclick="buatKompetisi()" style="padding: 0.8rem;">
+                  Buat Kompetisi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Pendaftar -->
+      <section id="section-pendaftar" style="display: none;">
+        <section class="vendor-hero" style="padding: 2rem 0 1.5rem;">
+          <div class="vendor-hero-text">
+            <h1>Pendaftar Kompetisi</h1>
+            <p>Lihat tim-tim yang telah mendaftar ke kompetisi Anda</p>
+          </div>
+        </section>
+
+        <div id="pendaftar-list">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </div><!-- /vendor-page -->
+
+    <!-- Modal Edit Kompetisi -->
+    <div id="modal-edit-kompetisi" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Detail & Edit Kompetisi</h2>
+          <button class="modal-close-btn" onclick="closeEditModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-comp-index" />
+          
+          <div class="profile-edit-avatar-wrapper">
+            <div id="edit-poster-container" class="avatar-container" style="border-radius: var(--radius-lg); width: 100%; height: 200px; border-radius: var(--radius-lg);">
+              <i data-lucide="image" id="edit-poster-icon" class="icon-avatar-preview"></i>
+              <img id="edit-poster-img" class="avatar-img" src="" alt="Poster" />
+            </div>
+            <button class="btn-ganti-foto" onclick="document.getElementById('edit-poster-input').click()">Ganti Poster</button>
+            <input type="file" id="edit-poster-input" accept="image/*" class="input-hidden" onchange="handleEditPosterSelect(event)" />
+          </div>
+
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Nama Event Kompetisi</label>
+            <input type="text" id="edit-comp-nama" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Deadline Kompetisi</label>
+            <input type="date" id="edit-comp-deadline" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Deskripsi Kompetisi</label>
+            <textarea id="edit-comp-deskripsi" class="modal-textarea"></textarea>
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">Lokasi</label>
+            <input type="text" id="edit-comp-lokasi" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal">
+            <label class="modal-label">PrizePool</label>
+            <input type="text" id="edit-comp-prize" class="modal-input" />
+          </div>
+          <div class="form-group form-group--modal-last">
+            <label class="modal-label">Link Media Sosial</label>
+            <input type="url" id="edit-comp-medsos" class="modal-input" placeholder="https://instagram.com/kompetisi" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-cancel" onclick="closeEditModal()">Batal</button>
+          <button class="btn-modal-save" onclick="saveEditKompetisi()">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="dash-footer">
+      <div class="footer-logo">
+        <img src="../Assets/images/LogoTeamUp.svg" alt="TeamUp" />
+      </div>
+      <nav class="footer-links">
+        <a href="#">Buat Event Kompetisi</a>
+        <a href="#" onclick="logout(); return false;" style="color: #e53e3e; font-weight: 700;">Keluar</a>
+      </nav>
+    </footer>
+
+    <script src="../Assets/JS/auth.js"></script>
+    <script src="../Assets/JS/dashboard-vendor.js"></script>
+  </body>
+</html>
